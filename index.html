@@ -176,6 +176,40 @@ canvas#cardCanvas.show{display:block}
 .chatrow input{flex:1;min-height:48px;border:1.5px solid #DCE5DE;border-radius:14px;padding:0 14px;font-family:inherit;font-size:14px;background:#FBFDFB;color:var(--ink)}
 .chatrow button{background:var(--brand);color:#fff;border:0;border-radius:14px;padding:0 18px;font-weight:700;font-size:14px;font-family:inherit;cursor:pointer}
 .chatnote{font-size:11px;color:var(--muted);margin-top:9px;text-align:center;line-height:1.6}
+/* ===== المساعد: أفاتار + زرار عايم + كارت الصفحة الرئيسية + سجل الأسئلة ===== */
+.botav{width:34px;height:34px;border-radius:50%;flex:0 0 auto;display:block;box-shadow:0 2px 8px rgba(10,68,51,.18)}
+.chathead{display:flex;align-items:center;gap:10px;background:#fff;border:1px solid #EDF1ED;border-radius:16px;padding:10px 12px;margin-bottom:10px;box-shadow:var(--shadow)}
+.chathead .botav{width:42px;height:42px}
+.chathead b{display:block;font-size:14.5px;line-height:1.3}
+.chathead .who{font-size:11.5px;color:var(--muted)}
+.chathead .dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:#17A567;margin-inline-end:5px;vertical-align:middle}
+.msg-row{display:flex;align-items:flex-end;gap:7px;align-self:flex-start;max-width:90%}
+.msg-row .botav{width:26px;height:26px;margin-bottom:2px;box-shadow:none}
+.msg-row .msg{max-width:100%}
+.typing-row{display:flex;align-items:flex-end;gap:7px;align-self:flex-start}
+.typing-row .botav{width:26px;height:26px;margin-bottom:2px;box-shadow:none}
+.askcard{position:relative;overflow:hidden;border-radius:20px;padding:16px;margin:0 0 14px;background:linear-gradient(135deg,#0A4433,#12866A);color:#fff;box-shadow:0 10px 24px rgba(10,68,51,.26)}
+.askcard .glow{position:absolute;width:170px;height:170px;border-radius:50%;background:rgba(183,222,123,.16);top:-70px;inset-inline-start:-50px;pointer-events:none}
+.askcard .row{position:relative;display:flex;align-items:center;gap:11px}
+.askcard .botav{width:48px;height:48px;box-shadow:0 0 0 3px rgba(255,255,255,.18)}
+.askcard b{display:block;font-size:16.5px}
+.askcard p{font-size:12.5px;opacity:.9;margin-top:3px;line-height:1.7}
+.askcard .cta{position:relative;display:block;width:100%;margin-top:13px;padding:13px;border:0;border-radius:14px;background:#fff;color:var(--brand);font-weight:800;font-size:15px;font-family:inherit;cursor:pointer}
+.askcard .cta:active{transform:scale(.99)}
+.fab{position:fixed;z-index:35;inset-inline-end:14px;bottom:calc(78px + env(safe-area-inset-bottom));
+  display:flex;align-items:center;gap:9px;padding:8px 16px 8px 8px;border:0;border-radius:999px;
+  background:linear-gradient(135deg,var(--brand),var(--brand-l));color:#fff;font-family:inherit;font-weight:800;font-size:13.5px;
+  box-shadow:0 10px 26px rgba(10,68,51,.34);cursor:pointer;transition:opacity .16s ease,transform .16s ease}
+.fab .botav{width:34px;height:34px;box-shadow:0 0 0 2px rgba(255,255,255,.85)}
+.fab:active{transform:scale(.97)}
+.fab.hide{opacity:0;pointer-events:none;transform:translateY(10px)}
+.qlog{margin-top:12px;border:1px dashed #CFE6D6;border-radius:14px;background:#FBFDFB;padding:11px 13px}
+.qlog[hidden]{display:none}
+.qlog summary{cursor:pointer;font-size:12.5px;font-weight:700;color:var(--brand)}
+.qlog .qlog-note{font-size:11px;color:var(--muted);line-height:1.7;margin:8px 0 0}
+.qlog ol{margin:8px 0 0;padding-inline-start:18px;font-size:12.5px;color:#2C3A33;line-height:1.85}
+.qlog .acts{display:flex;gap:8px;margin-top:10px}
+.qlog .acts button{flex:1;border:1px solid #CFE6D6;background:#fff;color:var(--brand);border-radius:11px;padding:9px;font-size:12.5px;font-weight:700;font-family:inherit;cursor:pointer}
 .input-wrap{display:flex;align-items:center;gap:10px;min-height:52px;padding:0 14px;border:1.5px solid #DCE5DE;border-radius:14px;background:#FBFDFB}
 .input-wrap:focus-within{border-color:var(--brand-l);background:#fff}
 .input-wrap input{border:0;background:transparent;padding:0;min-height:48px}
@@ -229,6 +263,20 @@ canvas#reportCanvas.show{display:block}
 </head>
 <body>
 
+<!-- أفاتار المساعد: تعريف واحد بيتستخدم في كل حتة -->
+<svg width="0" height="0" style="position:absolute;overflow:hidden" aria-hidden="true" focusable="false">
+  <defs>
+    <linearGradient id="botg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#17A567"/><stop offset="1" stop-color="#0A4433"/>
+    </linearGradient>
+    <g id="botav-sym">
+      <circle cx="24" cy="24" r="24" fill="url(#botg)"/>
+      <path d="M24 11.5c-6.9 0-12.5 4.6-12.5 10.3 0 3.2 1.8 6 4.6 7.9-.4 2.4-1.7 4.2-1.7 4.2s3.7-.4 6.5-2.1c1 .2 2 .3 3.1.3 6.9 0 12.5-4.6 12.5-10.3S30.9 11.5 24 11.5z" fill="#fff" opacity=".96"/>
+      <path d="M24 17.2v8.4M19.8 21.4h8.4" stroke="#0A6B48" stroke-width="2.8" stroke-linecap="round"/>
+    </g>
+  </defs>
+</svg>
+
 <header class="topbar">
   <div class="brandmark">
     <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -248,6 +296,17 @@ canvas#reportCanvas.show{display:block}
   <section class="screen active" id="s-home">
     <h1 class="h-title">أدواتك في مكان واحد</h1>
     <p class="lead">خمس أدوات مجانية، تفتح من اللينك وتشتغل على أي موبايل. من غير تسجيل ومن غير أي بيانات بتتبعت.</p>
+    <div class="askcard">
+      <div class="glow"></div>
+      <div class="row">
+        <svg class="botav" viewBox="0 0 48 48" aria-hidden="true"><use href="#botav-sym"></use></svg>
+        <div>
+          <b>اسأل مساعد مركز فارما</b>
+          <p>سعرات الأطباق، الوزن والسعرات، التمارين، وكورس «رحلتك» — كل اللي في التطبيق في شات واحد.</p>
+        </div>
+      </div>
+      <button class="cta" type="button" data-go="chat">افتح الشات</button>
+    </div>
     <div class="grid">
       <button class="tile" data-go="dishes">
         <span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4.5"/></svg></span>
@@ -475,7 +534,14 @@ canvas#reportCanvas.show{display:block}
   <!-- ===== CHAT ===== -->
   <section class="screen" id="s-chat">
     <h1 class="h-title">اسألنا</h1>
-    <p class="lead">بوت بيجاوب من محتوى التطبيق: سعرات الأطباق، الوزن والسعرات، والتمارين. أي سؤال طبي شخصي بيحوّلك لدكتور.</p>
+    <p class="lead">بوت بيجاوب من محتوى التطبيق: سعرات الأطباق، الوزن والسعرات، التمارين، وكورس «رحلتك». أي سؤال طبي شخصي بيحوّلك لدكتور.</p>
+    <div class="chathead">
+      <svg class="botav" viewBox="0 0 48 48" aria-hidden="true"><use href="#botav-sym"></use></svg>
+      <div>
+        <b>مساعد مركز فارما</b>
+        <span class="who"><i class="dot"></i>شغال من محتوى التطبيق</span>
+      </div>
+    </div>
     <div class="chatbox">
       <div class="chatlog" id="chatLog" aria-live="polite"></div>
       <div class="chips" id="chatChips"></div>
@@ -485,6 +551,15 @@ canvas#reportCanvas.show{display:block}
       </form>
       <p class="chatnote">الردود من محتوى التطبيق. مفيش أي بيانات بتتبعت ومفيش أي تتبع.</p>
     </div>
+    <details class="qlog" id="qlog" hidden>
+      <summary>أسئلة مش عندنا إجابة ليها بعد (<span id="qlogCount">0</span>)</summary>
+      <p class="qlog-note">اتسجلت على الموبايل ده بس عشان نضيفها، ومفيش أي حاجة بتتبعت لوحدها. لو حابب تبعتها لنا: اضغط «نسخ الكل» وابعت النص في رسالة للصفحة.</p>
+      <ol id="qlogList"></ol>
+      <div class="acts">
+        <button type="button" id="qlogCopy">نسخ الكل</button>
+        <button type="button" id="qlogClear">مسح</button>
+      </div>
+    </details>
   </section>
 
   <!-- ===== MOVE ===== -->
@@ -518,6 +593,11 @@ canvas#reportCanvas.show{display:block}
     الكارت
   </button>
 </nav>
+
+<button class="fab" id="fabChat" type="button" data-go="chat" aria-label="افتح شات مساعد مركز فارما">
+  <svg class="botav" viewBox="0 0 48 48" aria-hidden="true"><use href="#botav-sym"></use></svg>
+  اسألنا
+</button>
 
 <script>
 /* ================= البيانات ================= */
@@ -562,6 +642,8 @@ function go(name){
   document.querySelectorAll("#tabbar button").forEach(b=>{
     b.classList.toggle("on", b.dataset.go===name);
   });
+  const fab = document.getElementById("fabChat");
+  if(fab) fab.classList.toggle("hide", name==="chat");
   if(name==="chat" && window.chatStart) window.chatStart();
   window.scrollTo({top:0,behavior:"instant"});
   if(location.hash !== "#"+name) history.replaceState(null,"","#"+name);
@@ -1159,16 +1241,7 @@ document.getElementById("saveCard").addEventListener("click",downloadCard);
 (() => {
   const QA = [
   {q:'طبقك فيه كام سعرة؟', a:'في التطبيق ١٢ طبق مصري، وكل طبق بثلاث أحجام: صغير ووسط وكبير بالجرام. الأرقام لكل ١٠٠ جم مطبوخ.', k:'سعرات اطباق اكل'},
-  {q:'الكشري فيه كام سعرة؟', a:'الكشري ١٣٨ سعرة لكل ١٠٠ جم. الصغير (٢٥٠ جم) حوالي ٣٤٥ سعرة، والوسط (٣٥٠ جم) حوالي ٤٨٣، والكبير (٥٠٠ جم) حوالي ٦٩٠.', k:'كشري'},
-  {q:'الملوخية كام سعرة؟', a:'الملوخية ٥١ سعرة لكل ١٠٠ جم — أخف طبق في القايمة، بس ده من غير رز.', k:'ملوخيه'},
-  {q:'الفول المدمس كام سعرة؟', a:'الفول ١٣٦ سعرة لكل ١٠٠ جم. لو حطيت زيت كتير، السعرات بتزيد عن الرقم ده.', k:'فول مدمس'},
-  {q:'الطعمية كام سعرة؟', a:'الطعمية ٣٣٣ سعرة لكل ١٠٠ جم — من أعلى الأطباق، لأنها مقلية.', k:'طعميه فلافل'},
-  {q:'المكرونة بالصلصة كام سعرة؟', a:'المكرونة بالصلصة ١٦٤ سعرة لكل ١٠٠ جم.', k:'مكرونه باستا'},
-  {q:'الفراخ المشوية كام سعرة؟', a:'الفراخ ٢٣٩ سعرة لكل ١٠٠ جم. لو الجلد اتشال، السعرات تقل.', k:'فراخ دجاج'},
-  {q:'اللحمة كام سعرة؟', a:'اللحمة ٣٠٢ سعرة لكل ١٠٠ جم.', k:'لحمه'},
-  {q:'السمك كام سعرة؟', a:'السمك ١٢٨ سعرة لكل ١٠٠ جم — من الأطباق الخفيفة نسبيًا.', k:'سمك'},
   {q:'الحلويات: بسبوسة وكنافة ورز بلبن؟', a:'البسبوسة ٣٧٦، الكنافة ٤٣١، رز بلبن ١٤٦ سعرة لكل ١٠٠ جم. الكنافة أعلى حاجة في القايمة.', k:'حلويات بسبوسه كنافه رز بلبن'},
-  {q:'الأرز كام سعرة؟', a:'الأرز ١٣٠ سعرة لكل ١٠٠ جم (مطبوخ، من غير إضافات).', k:'رز'},
   {q:'الأرقام دي دقيقة؟', a:'تقديرية. المصدر قيم USDA لكل ١٠٠ جم مطبوخ، والأطباق المركبة محسوبة من مكوناتها. الطبخ البيتي بيختلف حسب الزيت والكمية.', k:'دقيق صحه ارقام'},
   {q:'أعرف سعرات طبق مش موجود في القايمة؟', a:'مش عندي إجابة للسؤال ده — ابعتلنا رسالة على الصفحة وهنرد عليك.', k:'طبق تاني جديد'},
   {q:'مؤشر كتلة الجسم إيه؟', a:'رقم بيتحسب من الطول والوزن: الوزن ÷ (الطول بالمتر)². في التطبيق حاسبة بتطلعلك الرقم وتصنيفه.', k:'bmi مؤشر كتله'},
@@ -1212,11 +1285,70 @@ document.getElementById("saveCard").addEventListener("click",downloadCard);
   {q:'عايز أدوية تخسيس؟', a:'ده محتاج دكتور. التطبيق مش بيوصف أدوية ولا جرعات.', k:'دوا تخسيس حبوب'},
   {q:'تحاليل إيه أعملها؟', a:'ده محتاج دكتور، هو اللي يحدد التحاليل المناسبة لحالتك.', k:'تحاليل'}
   ];
+
+  /* أسئلة الأطباق والتمارين بتتولد من نفس بيانات التطبيق، عشان الأرقام تفضل مطابقة للشاشة بالظبط */
+  const nd = v => fmt(v);
+  DISHES.forEach(d => {
+    QA.push({
+      q: d.name + ' كام سعرة؟',
+      a: d.name + ': ' + nd(d.k100) + ' سعرة لكل ١٠٠ جم مطبوخ. ' +
+         d.pl.map((pl, j) => pl + ' (' + nd(d.p[j]) + ' جم) ' + nd(d.kcal[j]) + ' سعرة').join(' · ') +
+         '. البروتين: ' + d.prot.map(v => nd(v) + ' جم').join(' / ') + ' على الترتيب.',
+      k: d.name + ' سعرات حجم احجام صغير وسط كبير جرام بروتين'
+    });
+  });
+  MOVES.forEach(mv => {
+    QA.push({
+      q: mv.n + ' إزاي أعمله؟',
+      a: mv.n + ' — ' + mv.a + ' · مستوى ' + mv.lvl + ' · ' + mv.sets + '\n' + mv.how.map((h, i) => (i + 1) + ') ' + h).join('\n') + '\nنصيحة: ' + mv.tip,
+      k: mv.n + ' تمرين طريقة خطوات شرح'
+    });
+  });
+
+  /* ===== كورس «رحلتك» والروابط وكل حاجة في التطبيق ===== */
+  const APPURL = 'https://magdymax2after-design.github.io/markaz-pharma/';
+  const GROUPURL = 'https://www.facebook.com/share/g/1Jp2vmxWhi/';
+  QA.push(
+  {q:'الكورس بتاعكم إيه؟', a:'كورس «رحلتك» برنامج متابعة ٤ أسابيع على أكل البيت المصري، وبعده مرحلة تثبيت. التسجيل مجاني، والدفع بيكون في مرحلة المتابعة.', k:'كورس رحلتك برنامج'},
+  {q:'الكورس بكام؟', a:'التسجيل مجاني. أول ٥٠ مكان مجاني بالكامل، وبعد ما الـ٥٠ يخلص السعر ٥٠٠ جنيه، والدفع في مرحلة المتابعة.', k:'بكام سعر تكلفه فلوس كورس'},
+  {q:'فيه أماكن مجانية في الكورس؟', a:'أيوه، أول ٥٠ مكان مجاني. بعد الـ٥٠ السعر ٥٠٠ جنيه.', k:'مجانا اماكن متاح'},
+  {q:'أسجل في الكورس إزاي؟', a:'ابعت رسالة لصفحة مركز فارما على فيسبوك واكتب فيها كلمة «كورس»، وهيوصلك استمارة صغيرة: وزنك وطولك وسنك وجنسك وكام كيلو عايز تنزل. التسجيل مجاني.', k:'اسجل اشترك تسجيل انضم'},
+  {q:'الكورس كام أسبوع؟', a:'٤ أسابيع متابعة على أكل البيت، وبعدهم مرحلة تثبيت عشان الوزن ميرجعش.', k:'كام اسبوع مده الكورس'},
+  {q:'الكورس فيه خطة أكل؟', a:'أيوه، خطة على أكل البيت المصري اللي في التطبيق، من غير أكل مستورد ولا مكملات.', k:'خطه اكل نظام كورس'},
+  {q:'الكورس أونلاين ولا حضوري؟', a:'أونلاين على واتساب أو ماسنجر — من غير ما تتحرك من البيت.', k:'اونلاين حضوري كورس'},
+  {q:'فيه متابعة أسبوعية في الكورس؟', a:'المتابعة الأسبوعية في النسخة المدفوعة. أول ٥٠ مكان مجاني بياخدوا نسخة الكورس كاملة من غير متابعة فردية.', k:'متابعه اسبوعيه كورس'},
+  {q:'عندي سكري أو ضغط، أنفع للكورس؟', a:'الكورس مش مناسب لحالة زي دي — لازم تتابع مع دكتور. نفس الكلام لو حامل أو بترضع أو بتاخد أدوية بانتظام.', k:'سكري ضغط كورس مرض'},
+  {q:'لينك التطبيق إيه؟', a:'لينك التطبيق: ' + APPURL + ' — بيفتح من أي موبايل ومن غير تسجيل.', k:'لينك رابط التطبيق'},
+  {q:'فيه جروب للصفحة؟', a:'أيوه، جروب مركز فارما على فيسبوك: ' + GROUPURL, k:'جروب مجموعه فيسبوك'},
+  {q:'أتواصل معاكم إزاي؟', a:'من صفحة مركز فارما على فيسبوك — ابعت رسالة. ولو عايز تسجل في الكورس اكتب كلمة «كورس» في الرسالة.', k:'تواصل رساله صفحه كلمنا'},
+  {q:'التطبيق ببلاش؟', a:'أيوه، التطبيق كله مجاني ومن غير تسجيل ولا إعلانات.', k:'ببلاش مجاني سعر فلوس'},
+  {q:'التطبيق فيه إيه؟', a:'٥ أدوات في مكان واحد: سعرات ١٢ طبق مصري، حاسبة مؤشر كتلة الجسم مع تقرير جسمك، كارت أسبوعك، مكتبة ١٤ تمرين، والبوت ده.', k:'التطبيق فيه ادوات'},
+  {q:'أحفظ التطبيق على الموبايل إزاي؟', a:'افتح اللينك في كروم أو سفاري، وبعدين من قايمة المتصفح اختار «إضافة إلى الشاشة الرئيسية» — هيبقى زي أي تطبيق على موبايلك.', k:'حفظ اضافه شاشه رئيسيه تثبيت'},
+  {q:'التطبيق بيشتغل من غير نت؟', a:'أيوه، بعد أول فتح بيتحفظ على موبايلك وبيشتغل من غير نت.', k:'من غير نت انترنت اوفلاين'},
+  {q:'التطبيق بياخد بياناتي؟', a:'لأ. مفيش تسجيل ولا تتبع ولا إعلانات ولا تحليلات. كل اللي بتكتبه بيفضل على موبايلك.', k:'بيانات خصوصيه تتبع'},
+  {q:'الأرقام اللي بكتبها بتتبعت لحد؟', a:'لأ، بتفضل على موبايلك وبتتمسح أول ما تقفل الصفحة.', k:'بيتبعت بتتبعت خصوصيه'},
+  {q:'كارت أسبوعك إيه؟', a:'كارت بتملا فيه أيام التزامك من ٧، ومتوسط السعرات، والبروتين، والخطوات، والمية، والنوم، وأيام التمرين، وأحسن حاجة عملتها. وبعدين تطلع منه صورة.', k:'كارت اسبوع'},
+  {q:'الكارت بيطلع صورة؟', a:'أيوه، اضغط «طلع الكارت» وبعدها «شارك الصورة» أو «حفظ في الجهاز».', k:'صوره مشاركه تحميل كارت'},
+  {q:'الترتيب في التحدي إزاي؟', a:'بأيام الالتزام — مش بالوزن. الكارت لحاجة تفتكرها، مش للمقارنة بحد.', k:'ترتيب تحدي'},
+  {q:'أيام الالتزام إيه؟', a:'عدد الأيام في الأسبوع اللي مشيت فيها على خطتك، من ٠ لـ٧.', k:'ايام التزام'},
+  {q:'لازم أملا كل خانة في الكارت؟', a:'لأ، املا اللي تعرفه وسيب الباقي فاضي.', k:'خانات فاضي كارت'},
+  {q:'تقرير جسمك فيه إيه؟', a:'٩ أرقام محسوبة بمعادلات: مؤشر كتلة الجسم، مدى الوزن الصحي، الفرق بينه وبين وزنك، نسبة الدهون التقديرية، الكتلة الخالية من الدهون، مية الجسم، معدل الحرق، احتياجك اليومي، وسعرات هدفك. كلها تقديرات محسوبة، مش قياس بجهاز.', k:'تقرير جسم'},
+  {q:'التقرير بيتحفظ فين؟', a:'بتقدر تحفظه صورة في جهازك أو تبعته. مفيش حاجة بتترفع على أي سيرفر.', k:'تقرير حفظ صوره'},
+  {q:'التمارين في التطبيق كام؟', a:'١٤ تمرين بوزن الجسم: بطن، أرداف، أرجل، وكارديو — كلهم في البيت من غير أدوات.', k:'تمارين عدد كام'},
+  {q:'أعمل التمرين إزاي؟', a:'اضغط على التمرين في مكتبة التمارين، هتلاقي الخطوات والمجموعات والتكرارات ونصيحة للحركة الصح.', k:'ازاي اعمل التمرين خطوات'},
+  {q:'أتمرن في البيت من غير أدوات؟', a:'أيوه، كل التمارين بوزن الجسم، محتاج بس مساحة صغيرة على الأرض.', k:'البيت ادوات'},
+  {q:'الوزن المثالي بتاعي كام؟', a:'مفيش رقم واحد اسمه «مثالي» — التطبيق بيطلعلك مدى: من ١٨٫٥ لـ٢٥ مضروبين في مربع طولك بالمتر. اكتب طولك ووزنك في الحاسبة وهتلاقي المدى والفرق بينه وبين وزنك.', k:'الوزن المثالي وزن مناسب مثالي'},
+  {q:'أخف طبق في القايمة إيه؟', a:'الملوخية ٥١ سعرة لكل ١٠٠ جم، وبعدها السمك ١٢٨ والرز ١٣٠. أعلى حاجة الكنافة ٤٣١ سعرة.', k:'اخف اقل طبق سعرات'},
+  {q:'أعلى طبق في السعرات إيه؟', a:'الكنافة ٤٣١ سعرة لكل ١٠٠ جم، وبعدها البسبوسة ٣٧٦، ثم الطعمية ٣٣٣.', k:'اعلي اكتر طبق سعرات'},
+  {q:'أحسن تمرين للبطن إيه؟', a:'تمارين البطن في التطبيق: بلانك (ثبات)، كرنش (علوي)، رفع الرجلين (سفلي)، دراجة (جانبي)، ماونتن كلايمر (بطن وكارديو)، وديد باج (عميق). لو مبتدئ، ابدأ بالبلانك والكرنش الأرضي.', k:'احسن تمرين البطن بطن'},
+  {q:'الكارديو في التطبيق إيه؟', a:'الكارديو: جاك (Jumping Jack) وماونتن كلايمر، وأسهل بداية المشي السريع ٢٠–٤٠ دقيقة.', k:'كارديو'},
+  {q:'مستوى الحركة في الحاسبة أختار إيه؟', a:'٣ اختيارات: قليل (شغل مكتبي أو حركة بسيطة)، متوسط (مشي أو تمرين ٣–٤ مرات في الأسبوع)، عالي (شغل بدني أو تمرين يومي). اختار اللي بيوصف أغلب أسبوعك.', k:'مستوي الحركه نشاط اختار'}
+  );
   const NOTE = 'معلومات عامة، مش بديل عن استشارة طبيب.';
   const FALLBACK = 'مش عندي إجابة للسؤال ده — ابعتلنا رسالة على الصفحة وهنرد عليك.';
   const DOCTOR = 'ده محتاج دكتور.';
-  const WELCOME = 'أهلًا بيك في مركز فارما. اسألني عن سعرات الأطباق، أو الوزن، أو التمارين.';
-  const MED = ['دوا','دواء','ادويه','جرعه','جرعات','تحليل','تحاليل','اعراض','مرض','سكري','ضغط','عمليه','التهاب','هرمون','فيتامين','حديد','انسولين','مضاد','حبوب','حقن','كورتيزون','غده','كوليسترول'];
+  const WELCOME = 'أهلًا بيك في مركز فارما. اسألني عن سعرات الأطباق، أو الوزن والسعرات، أو التمارين، أو كورس «رحلتك».';
+  const MED = ['دوا','دواء','ادويه','جرعه','جرعات','تحليل','تحاليل','اعراض','مرض','سكري','ضغط','عمليه','التهاب','هرمون','فيتامين','حديد','انسولين','مضاد','حبوب','حقن','كورتيزون','غده','كوليسترول','الم','وجع','اصابه','ركبه','ضهر','صداع','دوخه'];
 
   const log = document.getElementById('chatLog');
   const chips = document.getElementById('chatChips');
@@ -1231,10 +1363,11 @@ document.getElementById("saveCard").addEventListener("click",downloadCard);
     .replace(/\s+/g,' ').trim();
 
   const STOP = new Set(['في','من','عن','على','الي','اللي','ايه','ايش','هو','هي','انا','انت','ممكن','عايز','عاوز','ازاي','ازاى','كده','ده','دي','دا','لو','هل','كان','كانت','يكون','فيه','فيها','عند','عندي','ليه','لماذا','ولا','او','و','وانا','واحنا','بس','كمان','عشان','علشان','محتاج','تاني','بقي','شويه','قوي','كده','عاوز']);
-  const IDX = QA.map((e,i)=>({i, text: norm(e.q+' '+(e.k||''))}));
+  const IDX = QA.map((e,i)=>({i, q: norm(e.q), k: norm(e.k||''), text: norm(e.q+' '+(e.k||''))}));
 
   const tokenize = t => norm(t).split(' ').filter(w=>w.length>1 && !STOP.has(w));
-  const cands = w => (w.length>4 && w.startsWith('ال')) ? [w, w.slice(2)] : [w];
+  /* «الرز» و«الملوخية»: بنجرب الكلمة بالـ«ال» ومن غيرها */
+  const cands = w => (w.length>3 && w.startsWith('ال')) ? [w, w.slice(2)] : [w];
 
   /* الكلمة الموجودة في كام سؤال: العامة زي «سعرات» وزنها أقل من المحددة زي «كنافة» */
   function df(w){
@@ -1244,49 +1377,132 @@ document.getElementById("saveCard").addEventListener("click",downloadCard);
     return n;
   }
 
+  /* المطابقة: كلمة في «مفاتيح» السؤال (k) وزنها أعلى بكتير من كلمة عابرة في نص السؤال،
+     والكلمة النادرة وزنها أعلى من الشائعة زي «كام» و«سعرة» */
   function best(query){
     const ts = tokenize(query);
     if(!ts.length) return null;
-    const stats = ts.map(w=>({w, d: df(w), l: Math.max.apply(null, cands(w).map(c=>c.length))}));
-    const specific = stats.some(x=>x.d>0 && x.d<=2 && x.l>=3);
-    if(!specific) return null;
-    let top=-1, topScore=0;
-    IDX.forEach(row=>{
-      let sc=0;
-      stats.forEach(x=>{
-        if(x.d>0 && cands(x.w).some(c=>row.text.indexOf(c)>-1)) sc += (1/x.d) * (x.l>=5 ? 1.5 : 1);
-      });
-      if(norm(query).length>6 && row.text.indexOf(norm(query))>-1) sc += 1.5;
-      if(sc>topScore){ topScore=sc; top=row.i; }
+    const stats = [];
+    ts.forEach(w=>{
+      const cs = cands(w);
+      const len = Math.max.apply(null, cs.map(c=>c.length));
+      const d = df(w);
+      if(d>0 && len>=3) stats.push({cs, len, d});
     });
-    return topScore>=0.9 ? {i:top, score:topScore} : null;
+    if(!stats.length) return null;
+    const nq = norm(query);
+    /* السؤال نفسه مكتوب في القايمة حرفيًا؟ يبقى ده أقوى دليل */
+    const exact = nq.length>6 && IDX.some(r=>r.text.indexOf(nq)>-1);
+    if(!exact && !stats.some(x=>x.d<=4)) return null;
+
+    let top=-1, topScore=0, topKey=0;
+    IDX.forEach(row=>{
+      let sc=0, keys=0;
+      stats.forEach(x=>{
+        const inK = x.cs.some(c=>row.k.indexOf(c)>-1);
+        const inQ = !inK && x.cs.some(c=>row.q.indexOf(c)>-1);
+        if(!inK && !inQ) return;
+        let w = 1/x.d;
+        if(x.len>=5) w *= 1.4;
+        if(inK){ w *= 2.6; keys++; }
+        sc += w;
+      });
+      /* السؤال مكتوب زي ما هو في القايمة */
+      if(nq.length>6 && row.text.indexOf(nq)>-1){ sc += 2; keys++; }
+      if(sc>topScore){ topScore=sc; top=row.i; topKey=keys; }
+    });
+    if(topScore<0.9) return null;
+    if(topKey===0 && !stats.some(x=>x.d<=2 && x.len>=4)) return null;
+    return {i:top, score:topScore};
   }
+
+  /* سجل الأسئلة اللي البوت ميعرفلهاش — على الموبايل ده بس، من غير أي إرسال */
+  const QKEY = 'mp_unknown_q_v1';
+  const esc = t => t.replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  function readQ(){ try{ const a = JSON.parse(localStorage.getItem(QKEY) || '[]'); return Array.isArray(a) ? a : []; }catch(e){ return []; } }
+  function saveQ(a){ try{ localStorage.setItem(QKEY, JSON.stringify(a.slice(-80))); }catch(e){} }
+  function logUnknown(raw){
+    const q = (raw || '').trim().slice(0, 140);
+    const n = norm(q);
+    if(!n) return;
+    const a = readQ();
+    if(a.some(x => x.n === n)) return;
+    a.push({ q: q, n: n, t: Date.now() });
+    saveQ(a);
+    renderQ();
+  }
+  function renderQ(){
+    const box = document.getElementById('qlog');
+    const list = document.getElementById('qlogList');
+    const cnt = document.getElementById('qlogCount');
+    if(!box || !list || !cnt) return;
+    const a = readQ();
+    cnt.textContent = fmt(a.length);
+    list.innerHTML = a.slice().reverse().map(x => '<li>' + esc(x.q) + '</li>').join('');
+    box.hidden = a.length === 0;
+  }
+  const qCopy = document.getElementById('qlogCopy');
+  if(qCopy) qCopy.addEventListener('click', () => {
+    const txt = readQ().map((x, i) => (i + 1) + '. ' + x.q).join('\n');
+    const done = ok => { qCopy.textContent = ok ? 'اتنسخ' : 'مقدرتش أنسخ'; setTimeout(() => { qCopy.textContent = 'نسخ الكل'; }, 1800); };
+    if(!txt) return;
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(txt).then(() => done(true)).catch(() => done(false));
+    } else {
+      const ta = document.createElement('textarea');
+      ta.value = txt; document.body.appendChild(ta); ta.select();
+      let ok = false;
+      try{ ok = document.execCommand('copy'); }catch(e){}
+      ta.remove(); done(ok);
+    }
+  });
+  const qClear = document.getElementById('qlogClear');
+  if(qClear) qClear.addEventListener('click', () => {
+    if(!confirm('تمسح سجل الأسئلة من الموبايل؟')) return;
+    saveQ([]); renderQ();
+  });
+  renderQ();
 
   function answer(raw){
     const nq = norm(raw);
     if(!nq) return FALLBACK;
-    if(/^(السلام|سلام|هاي|مرحبا|ازيك|ازيكم|اهلا|صباح|مساء|hi|hello)/.test(nq)) return WELCOME;
+    const first = nq.split(' ')[0];
+    if(['السلام','سلام','هاي','مرحبا','ازيك','ازيكم','اهلا','صباح','مساء','hi','hello'].indexOf(first)>-1) return WELCOME;
     const m = best(raw);
     if(m) return QA[m.i].a;
     if(MED.some(w=>nq.indexOf(w)>-1)) return DOCTOR;
+    logUnknown(raw);
     return FALLBACK;
   }
 
+  const AVHTML = '<svg class="botav" viewBox="0 0 48 48" aria-hidden="true"><use href="#botav-sym"></use></svg>';
   function bubble(text, kind){
     const d = document.createElement('div');
     d.className = 'msg ' + kind;
     d.textContent = (kind === 'bot') ? text + '\n\n' + NOTE : text;
-    log.appendChild(d);
+    if(kind === 'bot'){
+      const row = document.createElement('div');
+      row.className = 'msg-row';
+      row.innerHTML = AVHTML;
+      row.appendChild(d);
+      log.appendChild(row);
+    } else {
+      log.appendChild(d);
+    }
     log.scrollTop = log.scrollHeight;
     return d;
   }
   function typing(){
+    const row = document.createElement('div');
+    row.className = 'typing-row';
+    row.innerHTML = AVHTML;
     const d = document.createElement('div');
     d.className = 'typing';
     d.innerHTML = '<i></i><i></i><i></i>';
-    log.appendChild(d);
+    row.appendChild(d);
+    log.appendChild(row);
     log.scrollTop = log.scrollHeight;
-    return d;
+    return row;
   }
   function ask(text){
     const t = (text||'').trim();
@@ -1301,7 +1517,7 @@ document.getElementById("saveCard").addEventListener("click",downloadCard);
     }, 620);
   }
 
-  ['طبقك فيه كام سعرة؟','مؤشر كتلة الجسم إيه؟','الكنافة كام سعرة؟','أكل كام سعرة عشان أنزل؟','مبتدئ أبدأ بإيه؟','العرق بيحرق دهون؟'].forEach(q=>{
+  ['طبقك فيه كام سعرة؟','الكنافة كام سعرة؟','أكل كام سعرة عشان أنزل؟','مبتدئ أبدأ بإيه؟','الكورس بكام؟','لينك التطبيق إيه؟'].forEach(q=>{
     const b = document.createElement('button');
     b.type = 'button'; b.className = 'chip'; b.textContent = q;
     b.addEventListener('click',()=>ask(q));
@@ -1352,4 +1568,4 @@ if("serviceWorker" in navigator){
 }
 </script>
 </body>
-  </html>
+</html>
