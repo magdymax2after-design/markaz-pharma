@@ -534,7 +534,7 @@ canvas#reportCanvas.show{display:block}
   <!-- ===== CHAT ===== -->
   <section class="screen" id="s-chat">
     <h1 class="h-title">اسألنا</h1>
-    <p class="lead">بوت بيجاوب من محتوى التطبيق: سعرات الأطباق، الوزن والسعرات، التمارين، وكورس «رحلتك». أي سؤال طبي شخصي بيحوّلك لدكتور.</p>
+    <p class="lead">بوت بيرد على سعرات الأكل المصري الشائع وأطباق التطبيق، والوزن والسعرات، والتمارين، وكورس «رحلتك». أي سؤال طبي شخصي بيحوّلك لدكتور.</p>
     <div class="chathead">
       <svg class="botav" viewBox="0 0 48 48" aria-hidden="true"><use href="#botav-sym"></use></svg>
       <div>
@@ -1293,15 +1293,97 @@ document.getElementById("saveCard").addEventListener("click",downloadCard);
       q: d.name + ' كام سعرة؟',
       a: d.name + ': ' + nd(d.k100) + ' سعرة لكل ١٠٠ جم مطبوخ. ' +
          d.pl.map((pl, j) => pl + ' (' + nd(d.p[j]) + ' جم) ' + nd(d.kcal[j]) + ' سعرة').join(' · ') +
-         '. البروتين: ' + d.prot.map(v => nd(v) + ' جم').join(' / ') + ' على الترتيب.',
-      k: d.name + ' سعرات حجم احجام صغير وسط كبير جرام بروتين'
+         '. البروتين: ' + d.prot.map(v => nd(v) + ' جم').join(' / ') + ' على الترتيب. تقديري — للاسترشاد.',
+      k: d.name + ' سعرات حجم احجام صغير وسط كبير جرام بروتين',
+      nm: d.name
     });
   });
   MOVES.forEach(mv => {
     QA.push({
       q: mv.n + ' إزاي أعمله؟',
       a: mv.n + ' — ' + mv.a + ' · مستوى ' + mv.lvl + ' · ' + mv.sets + '\n' + mv.how.map((h, i) => (i + 1) + ') ' + h).join('\n') + '\nنصيحة: ' + mv.tip,
-      k: mv.n + ' تمرين طريقة خطوات شرح'
+      k: mv.n + ' تمرين طريقة خطوات شرح',
+      nm: mv.n
+    });
+  });
+
+  /* ===== قاعدة سعرات واسعة للأكل المصري الشائع =====
+     k100 = سعرة لكل ١٠٠ جم، g = وزن الحصة بالجرام.
+     src: 'usda' = رقم مباشر من USDA FoodData Central، 'mix' = محسوبة من مكوناتها بقيم USDA.
+     مفيش رقم هنا من غير مصدر. */
+  const FOODS = [
+  {name:'بيتزا', alt:'بيتزا جبنه مارجريتا', k100:268, g:80, por:'قطعة', src:'usda'},
+  {name:'بيتزا باللحمة', alt:'بيتزا سجق', k100:274, g:100, por:'قطعة كبيرة', src:'usda'},
+  {name:'شيبسي', alt:'شيبسي مقرمشات', k100:532, g:28, por:'كيس صغير', src:'usda'},
+  {name:'فشار', alt:'فشار بوشار', k100:387, g:25, por:'كيس صغير', src:'usda'},
+  {name:'بسكويت', alt:'بسكوت بسكويت زبده', k100:467, g:15, por:'٣ قطع', src:'usda'},
+  {name:'كيك', alt:'كيك تورتة', k100:361, g:70, por:'قطعة', src:'usda'},
+  {name:'آيس كريم', alt:'ايس كريم بستاني مثلجات', k100:207, g:66, por:'كوباية صغيرة', src:'usda'},
+  {name:'شوكولاتة', alt:'شوكولاته شيكولاته', k100:535, g:44, por:'بار', src:'usda'},
+  {name:'لوز', alt:'لوز', k100:579, g:28, por:'حفنة', src:'usda'},
+  {name:'كاجو', alt:'كاجو', k100:553, g:28, por:'حفنة', src:'usda'},
+  {name:'فول سوداني', alt:'فول سوداني سوداني', k100:587, g:28, por:'حفنة', src:'usda'},
+  {name:'مكسرات مشكلة', alt:'مكسرات مشكله', k100:607, g:28, por:'حفنة', src:'usda'},
+  {name:'موز', alt:'موزه', k100:89, g:120, por:'موزة وسط', src:'usda'},
+  {name:'تفاح', alt:'تفاحه', k100:52, g:180, por:'تفاحة وسط', src:'usda'},
+  {name:'برتقان', alt:'برتقال برتقانه', k100:47, g:150, por:'برتقانة وسط', src:'usda'},
+  {name:'مانجا', alt:'مانجه', k100:60, g:200, por:'حبة', src:'usda'},
+  {name:'عنب', alt:'عنب', k100:69, g:150, por:'كوباية', src:'usda'},
+  {name:'بطيخ', alt:'بطيخه', k100:30, g:200, por:'قطعة', src:'usda'},
+  {name:'بلح', alt:'بلحه تمر', k100:277, g:72, por:'٣ حبات', src:'usda'},
+  {name:'عصير برتقان', alt:'عصير برتقال', k100:45, g:250, por:'كوباية', src:'usda'},
+  {name:'عصير مانجا', alt:'عصير مانجو مانجا', k100:51, g:250, por:'كوباية', src:'usda', note:'الرقم لنكتار المانجا المعلب.'},
+  {name:'مياه', alt:'ميه ماء', k100:0, g:250, por:'كوباية', src:'usda'},
+  {name:'بيبسي', alt:'كولا كوكاكولا بيبسي بارد مشروب غازي', k100:42, g:330, por:'كزازة ٣٣٠ مل', src:'usda'},
+  {name:'شاي', alt:'شاي كوبايه شاي', k100:1, g:240, por:'كوباية', src:'usda', note:'من غير سكر — معلقة سكر صغيرة بتزود حوالي ١٦ سعرة.'},
+  {name:'قهوة', alt:'قهوه نسكافيه بن', k100:1, g:240, por:'كوباية', src:'usda', note:'من غير سكر ولا لبن — اللبن والسكر هما اللي بيزودوا السعرات.'},
+  {name:'زبادي', alt:'زبادي روب', k100:61, g:170, por:'كوباية', src:'usda'},
+  {name:'لبن', alt:'لبن حليب', k100:61, g:244, por:'كوباية', src:'usda'},
+  {name:'جبنة قريش', alt:'قريش', k100:81, g:100, por:'علبة صغيرة', src:'usda'},
+  {name:'جبنة رومي', alt:'رومي جبنه', k100:387, g:28, por:'شريحة', src:'usda'},
+  {name:'جبنة بيضاء', alt:'جبنه بيضه فيتا', k100:265, g:30, por:'قطعة', src:'usda'},
+  {name:'بيض مسلوق', alt:'بيضه مسلوقه بيض', k100:155, g:50, por:'بيضة', src:'usda'},
+  {name:'بيض مقلي', alt:'بيضه مقليه بيض', k100:196, g:46, por:'بيضة', src:'usda'},
+  {name:'عيش فينو', alt:'عيش فينو بلدي خبز', k100:275, g:60, por:'رغيف', src:'usda'},
+  {name:'توست', alt:'توست خبز توست', k100:266, g:29, por:'شريحة', src:'usda'},
+  {name:'مكرونة مسلوقة', alt:'مكرونه باستا', k100:158, g:250, por:'طبق', src:'usda'},
+  {name:'عدس', alt:'عدس شوربة عدس', k100:116, g:250, por:'طبق', src:'usda'},
+  {name:'لوبيا', alt:'لوبيا فاصوليا', k100:127, g:250, por:'طبق', src:'usda'},
+  {name:'حمص', alt:'حمص حبوب', k100:164, g:150, por:'طبق', src:'usda'},
+  {name:'بطاطس مقلية', alt:'بطاطس محمره فرايز', k100:168, g:100, por:'طبق صغير', src:'usda'},
+  {name:'سجق', alt:'سجق سوسيس', k100:332, g:86, por:'٢ قطعة', src:'usda'},
+  {name:'تونة', alt:'تونة معلبة', k100:116, g:120, por:'علبة مصفاة', src:'usda'},
+  {name:'كبدة', alt:'كبده', k100:191, g:100, por:'طبق', src:'usda'},
+  {name:'سمك بلطي', alt:'بلطي', k100:128, g:100, por:'فيليه', src:'usda'},
+  {name:'سمك سلمون', alt:'سلمون', k100:206, g:150, por:'فيليه', src:'usda'},
+  {name:'سمك ماكريل', alt:'ماكريل', k100:134, g:100, por:'فيليه', src:'usda'},
+  {name:'صدر فراخ مشوي', alt:'صدور دجاج مشوي', k100:165, g:150, por:'صدر', src:'usda'},
+  {name:'فراخ مقلية', alt:'فراخ دجاج مقلي', k100:222, g:100, por:'قطعة', src:'usda'},
+  {name:'ستيك لحمة', alt:'ستيك لحوم', k100:264, g:150, por:'قطعة', src:'usda'},
+  {name:'كفتة', alt:'كفته', k100:250, g:150, por:'٣ أقراص', src:'usda'},
+  {name:'عسل', alt:'عسل نحل', k100:304, g:21, por:'معلقة كبيرة', src:'usda'},
+  {name:'طحينة', alt:'طحينه', k100:595, g:15, por:'معلقة', src:'usda'},
+  {name:'عسل أسود', alt:'عسل اسود مولاس', k100:290, g:20, por:'معلقة', src:'usda'},
+  {name:'سكر', alt:'سكر معلقة سكر', k100:387, g:4, por:'معلقة صغيرة', src:'usda'},
+  {name:'زيت', alt:'زيت زيتون زيت عافية', k100:884, g:13, por:'معلقة كبيرة', src:'usda'},
+  {name:'زبدة', alt:'زبده سمنه', k100:717, g:14, por:'معلقة', src:'usda'},
+  {name:'محشي ورق عنب', alt:'محشي ورق عنب ورق', k100:160, g:120, por:'٥ قطع', src:'mix', note:'رز + ورق عنب + زيت.'},
+  {name:'شاورما دجاج', alt:'شاورما شاورمه', k100:235, g:250, por:'ساندوتش', src:'mix', note:'عيش + فراخ + صوص طحينة.'},
+  {name:'فطير مشلتت', alt:'فطير مشلتت فطيره', k100:375, g:100, por:'قطعة', src:'mix', note:'دقيق + سمنة + سكر.'},
+  {name:'أم علي', alt:'ام علي', k100:205, g:200, por:'طبق صغير', src:'mix', note:'لبن + عجين + سكر + مكسرات + كريمة.'},
+  {name:'بامية بالصلصة', alt:'باميه بامية صلصه', k100:65, g:200, por:'طبق', src:'mix', note:'بامية + صلصة طماطم + زيت.'},
+  {name:'بتنجان مقلي', alt:'بتنجان باذنجان مقلي', k100:160, g:100, por:'طبق صغير', src:'mix', note:'باذنجان + زيت.'},
+  {name:'مكرونة بالبشاميل', alt:'بشاميل مكرونه', k100:200, g:250, por:'طبق', src:'mix', note:'مكرونة + لحمة مفرومة + بشاميل.'}
+  ];
+  FOODS.forEach(f => {
+    const pcal = Math.round(f.k100 * f.g / 100);
+    const srcTxt = f.src === 'usda' ? 'المصدر: USDA FoodData Central.' : 'محسوبة من مكوناتها بقيم USDA.';
+    QA.push({
+      q: f.name + ' كام سعرة؟',
+      a: f.name + ': ' + nd(f.k100) + ' سعرة لكل ١٠٠ جم. ' + f.por + ' (' + nd(f.g) + ' جم) حوالي ' + nd(pcal) + ' سعرة.' +
+         (f.note ? ' ' + f.note : '') + ' ' + srcTxt + ' تقديري — للاسترشاد.',
+      k: f.name + ' ' + (f.alt || ''),
+      nm: f.name
     });
   });
 
@@ -1346,6 +1428,7 @@ document.getElementById("saveCard").addEventListener("click",downloadCard);
   );
   const NOTE = 'معلومات عامة، مش بديل عن استشارة طبيب.';
   const FALLBACK = 'مش عندي إجابة للسؤال ده — ابعتلنا رسالة على الصفحة وهنرد عليك.';
+  const NEAR = 'مش عندي رقم للأكلة دي بالظبط. عندي قايمة واسعة من الأكل المصري الشائع (لحوم، فراخ، سمك، ألبان، بيض، عيش، فواكه، مشروبات، حلويات، مكسرات، سناكس). جرّب تكتب أقرب نوع لوحده من غير تفاصيل: «بيتزا» بدل «بيتزا مشروم»، و«شاورما» بدل «شاورما فراخ بالجبنة».';
   const DOCTOR = 'ده محتاج دكتور.';
   const WELCOME = 'أهلًا بيك في مركز فارما. اسألني عن سعرات الأطباق، أو الوزن والسعرات، أو التمارين، أو كورس «رحلتك».';
   const MED = ['دوا','دواء','ادويه','جرعه','جرعات','تحليل','تحاليل','اعراض','مرض','سكري','ضغط','عمليه','التهاب','هرمون','فيتامين','حديد','انسولين','مضاد','حبوب','حقن','كورتيزون','غده','كوليسترول','الم','وجع','اصابه','ركبه','ضهر','صداع','دوخه'];
@@ -1363,7 +1446,27 @@ document.getElementById("saveCard").addEventListener("click",downloadCard);
     .replace(/\s+/g,' ').trim();
 
   const STOP = new Set(['في','من','عن','على','الي','اللي','ايه','ايش','هو','هي','انا','انت','ممكن','عايز','عاوز','ازاي','ازاى','كده','ده','دي','دا','لو','هل','كان','كانت','يكون','فيه','فيها','عند','عندي','ليه','لماذا','ولا','او','و','وانا','واحنا','بس','كمان','عشان','علشان','محتاج','تاني','بقي','شويه','قوي','كده','عاوز']);
-  const IDX = QA.map((e,i)=>({i, q: norm(e.q), k: norm(e.k||''), text: norm(e.q+' '+(e.k||''))}));
+  const IDX = QA.map((e,i)=>{
+    const q = norm(e.q), k = norm(e.k||'');
+    const qw = q.split(' '), kw = k.split(' ');
+    return {i, q, k, text: q + ' ' + k, qw, kw, ws: qw.concat(kw), nw: e.nm ? norm(e.nm).split(' ') : []};
+  });
+
+  /* مطابقة على مستوى الكلمة مش على أي حتة في النص:
+     عشان «سمك» متتطابقش جوه «جسمك»، و«لبن» متتطابقش جوه «بلبن» */
+  function hit(arr, cs){
+    for(let i=0;i<arr.length;i++){
+      const w = arr[i];
+      if(!w) continue;
+      for(let j=0;j<cs.length;j++){
+        const c = cs[j];
+        if(w===c) return true;
+        if(w.length>=5 && c.length>=3 && w.indexOf(c)===0) return true;
+        if(c.length>=5 && w.length>=5 && c.indexOf(w)===0) return true;
+      }
+    }
+    return false;
+  }
 
   const tokenize = t => norm(t).split(' ').filter(w=>w.length>1 && !STOP.has(w));
   /* «الرز» و«الملوخية»: بنجرب الكلمة بالـ«ال» ومن غيرها */
@@ -1373,12 +1476,15 @@ document.getElementById("saveCard").addEventListener("click",downloadCard);
   function df(w){
     const cs = cands(w);
     let n = 0;
-    IDX.forEach(r=>{ if(cs.some(c=>r.text.indexOf(c)>-1)) n++; });
+    IDX.forEach(r=>{ if(hit(r.ws, cs)) n++; });
     return n;
   }
 
   /* المطابقة: كلمة في «مفاتيح» السؤال (k) وزنها أعلى بكتير من كلمة عابرة في نص السؤال،
      والكلمة النادرة وزنها أعلى من الشائعة زي «كام» و«سعرة» */
+  /* «ال» في الأول بتتشال عشان نقارن الكلمة بجذرها: اللحمة = لحمه */
+  const core = w => (w.length>3 && w.startsWith('ال')) ? w.slice(2) : w;
+
   function best(query){
     const ts = tokenize(query);
     if(!ts.length) return null;
@@ -1399,12 +1505,14 @@ document.getElementById("saveCard").addEventListener("click",downloadCard);
     IDX.forEach(row=>{
       let sc=0, keys=0;
       stats.forEach(x=>{
-        const inK = x.cs.some(c=>row.k.indexOf(c)>-1);
-        const inQ = !inK && x.cs.some(c=>row.q.indexOf(c)>-1);
+        const inK = hit(row.kw, x.cs);
+        const inQ = !inK && hit(row.qw, x.cs);
         if(!inK && !inQ) return;
         let w = 1/x.d;
         if(x.len>=5) w *= 1.4;
         if(inK){ w *= 2.6; keys++; }
+        /* الكلمة هي نفسها اسم الأكلة (مش جزء من اسم مركّب) → وزن أعلى */
+        if(row.nw.length && hit(row.nw, x.cs)){ w += 2; keys++; }
         sc += w;
       });
       /* السؤال مكتوب زي ما هو في القايمة */
@@ -1470,8 +1578,10 @@ document.getElementById("saveCard").addEventListener("click",downloadCard);
     if(['السلام','سلام','هاي','مرحبا','ازيك','ازيكم','اهلا','صباح','مساء','hi','hello'].indexOf(first)>-1) return WELCOME;
     const m = best(raw);
     if(m) return QA[m.i].a;
-    if(MED.some(w=>nq.indexOf(w)>-1)) return DOCTOR;
+    const nt = nq.split(' ');
+    if(MED.some(w=>nt.some(t=>t===w || (w.length>=4 && t.indexOf(w)===0)))) return DOCTOR;
     logUnknown(raw);
+    if(/سعر|سعره|سعرات|كالوري|حرق|دايت/.test(nq)) return NEAR;
     return FALLBACK;
   }
 
