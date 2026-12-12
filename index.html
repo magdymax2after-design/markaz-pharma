@@ -630,7 +630,9 @@ const MOVES = [
   {n:"كيك باك", a:"أرداف", lvl:"مبتدئ", how:["اتجثى على إيديك وركبك، وسطك مشدود.","ارفع رجل واحدة ورا وانزل بالراحة من غير ما تقوس ضهرك.","بدّل الرجل."], sets:"٣ مجموعات × ١٢ لكل رجل", tip:"الحركة من الأرداف مش من أسفل الضهر — لو حسيت بضهرك، صغّر الحركة."},
   {n:"هايب ثراست (بدون وزن)", a:"أرداف", lvl:"متوسط", how:["اتسند بضهرك العلوي على كنبة أو سرير ثابت.","حط القدمين على الأرض بعرض الحوض.","ارفع الحوض لفوق وشد الأرداف، وانزل."], sets:"٣ مجموعات × ١٥", tip:"متاخدش الحركة لأسفل الضهر — خلّي الحركة في مدى الأرداف."},
   {n:"جاك (Jumping Jack)", a:"كارديو", lvl:"مبتدئ", how:["قف مستقيم وإيديك جانبك.","انط وافتح رجليك وارفع إيديك فوق في نفس الوقت.","ارجع لوضع البداية وكرر بإيقاع مريح."], sets:"٣ مجموعات × ٣٠ ثانية", tip:"لو الركب بتزعجك، اعملها بخطوة بدل النط (Step Jack)."},
-  {n:"مشي سريع", a:"كارديو — أسهل بداية", lvl:"مبتدئ", how:["امشي ٢٠–٤٠ دقيقة بإيقاع سريع شوية.","خليك قادر تتكلم بس مش تغني.","ابدأ ١٠ دقايق وزوّد ٥ دقايق كل أسبوع."], sets:"٤–٥ مرات في الأسبوع", tip:"أي مشي أحسن من مفيش — حتى ١٠ دقايق بعد الأكل."}
+  {n:"مشي سريع", a:"كارديو — أسهل بداية", lvl:"مبتدئ", how:["امشي ٢٠–٤٠ دقيقة بإيقاع سريع شوية.","خليك قادر تتكلم بس مش تغني.","ابدأ ١٠ دقايق وزوّد ٥ دقايق كل أسبوع."], sets:"٤–٥ مرات في الأسبوع", tip:"أي مشي أحسن من مفيش — حتى ١٠ دقايق بعد الأكل."},
+  {n:"لف الجذع", a:"بطن — جانبي", lvl:"متوسط", how:["اقعد على الأرض والركب مثنية والقدمين على الأرض.","ارجع بضهرك لورا شوية وارفع صدرك.","لف جذعك ناحية واحدة وبعدين الناحية التانية ببطء.","لو التوازن سهل، ارفع قدميك عن الأرض."], sets:"٣ مجموعات × ٢٠ (١٠ لكل ناحية)", tip:"اللف من الجذع مش من الإيدين — وخلي رقبتك مريحة."},
+  {n:"رفع الرجل الجانبي", a:"أرداف — جانب", lvl:"مبتدئ", how:["قف مستقيم واستند بإيدك على حيطة.","ارفع رجل واحدة على الجنب لحد ما تحس بشد في جنب الوسط، من غير ما تميل بجسمك.","انزل بالراحة وبدّل الرجل.","لو عندك استيك، حطه فوق الرجلين يزود المقاومة."], sets:"٣ مجموعات × ١٥ لكل رجل", tip:"الجسم يفضل مستقيم — الحركة من الورك مش من الميل بالجذع."}
 ];
 
 /* ================= التوجيه ================= */
@@ -687,19 +689,51 @@ dishList.querySelectorAll(".dish-btn").forEach(b=>{
 /* فيديوهات التمارين: أول ما كليب يبقى جاهز، ضيف سطره هنا بمفتاح اسم التمرين بالحرف.
    مثال: "بلانك (Plank)": { src: "media/plank.mp4", poster: "media/plank.jpg" }
    لو التمرين مالوش سطر هنا، الكارت بيفضل نص زي دلوقتي. */
-const CLIPS = {};
+/* الفيديوهات محفوظة كملفات base64 منفصلة (ملف لكل تمرين) وبتتحمّل أول ما المستخدم
+   يفتح التمرين بس — التطبيق نفسه مش بيتقل. */
+const CLIPS = {
+  "سكوات": "clips/squat.b64",
+  "لانجز": "clips/reverse-lunge.b64",
+  "دراجة هوائية": "clips/bicycle-crunch.b64",
+  "رفع الرجلين": "clips/leg-raise.b64",
+  "لف الجذع": "clips/russian-twist.b64",
+  "رفع الرجل الجانبي": "clips/band-abduction.b64"
+};
+const clipCache = {};
+async function loadClip(name, box){
+  const path = CLIPS[name];
+  const v = box.querySelector("video");
+  if(!path || !v || box.dataset.state) return;
+  box.dataset.state = "loading";
+  try{
+    let url = clipCache[path];
+    if(!url){
+      const res = await fetch(path, { cache: "force-cache" });
+      if(!res.ok) throw new Error("fetch");
+      const b64 = (await res.text()).replace(/\s+/g, "");
+      const bin = atob(b64);
+      const bytes = new Uint8Array(bin.length);
+      for(let i=0;i<bin.length;i++) bytes[i] = bin.charCodeAt(i);
+      url = URL.createObjectURL(new Blob([bytes], { type: "video/mp4" }));
+      clipCache[path] = url;
+    }
+    v.src = url;
+    box.dataset.state = "ready";
+  }catch(e){
+    box.dataset.state = "";
+    const cap = box.querySelector(".mv-cap");
+    if(cap) cap.textContent = "الفيديو مش راضي يتحمل — التمرين مكتوب تحت";
+  }
+}
 
 document.getElementById("moveList").innerHTML = MOVES.map(m=>{
   const clip = CLIPS[m.n];
   const video = clip ? `
       <div class="mv-video">
-        <video controls playsinline preload="none"${clip.poster ? ` poster="${clip.poster}"` : ""}>
-          <source src="${clip.src}" type="video/mp4">
-          متصفحك مش بيدعم تشغيل الفيديو.
-        </video>
-        <span class="mv-cap">فيديو التمرين</span>
+        <video controls playsinline preload="none" muted loop></video>
+        <span class="mv-cap">فيديو توضيحي</span>
       </div>
-      <p class="mv-vnote">فيديو توضيحي</p>` : "";
+      <p class="mv-vnote">فيديو توضيحي للحركة — مش توصية طبية.</p>` : "";
   return `
   <div class="mv">
     <button class="mv-btn" type="button">
@@ -717,7 +751,13 @@ document.getElementById("moveList").innerHTML = MOVES.map(m=>{
     </div>
   </div>`;}).join("");
 document.querySelectorAll(".mv-btn").forEach(b=>{
-  b.addEventListener("click",()=>b.parentElement.classList.toggle("open"));
+  b.addEventListener("click",()=>{
+    const card = b.parentElement;
+    card.classList.toggle("open");
+    const name = b.querySelector("b").textContent.trim();
+    const box = card.querySelector(".mv-video");
+    if(card.classList.contains("open") && box) loadClip(name, box);
+  });
 });
 
 /* ================= الحاسبة ================= */
@@ -1258,7 +1298,7 @@ document.getElementById("saveCard").addEventListener("click",downloadCard);
   {q:'الحاسبة للعيال؟', a:'لأ، للبالغين من ٢٠ سنة أو أكتر. الأطفال والمراهقين ليهم تقييم مختلف، لازم دكتور.', k:'عيال اطفال مراهقين سن'},
   {q:'حامل أو مرضع؟', a:'الحمل والرضاعة محتاجين دكتور — احتياجك من السعرات والفيتامينات بيتحدد مع طبيب. الحاسبة نفسها معمولة لغير الحوامل.', k:'حمل رضاعه مرضع'},
   {q:'أنا حامل، أقدر أستخدم الحاسبة؟', a:'الحاسبة مش معمولة للحمل. تقييم الوزن في الحمل بيتابع مع دكتور.', k:'حمل حامل'},
-  {q:'فيه تمارين في التطبيق؟', a:'أيوه، مكتبة تمارين للبيت: بلانك، كرنش، رفع الرجلين، دراجة، ماونتن كلايمر، ديد باج، سكوات، جلوتبريدج، لانجز، ستيب أب، كيك باك، هايب ثراست، جاك، مشي سريع.', k:'تمارين مكتبه'},
+  {q:'فيه تمارين في التطبيق؟', a:'أيوه، مكتبة تمارين للبيت: بلانك، كرنش، رفع الرجلين، دراجة، ماونتن كلايمر، ديد باج، سكوات، جلوتبريدج، لانجز، ستيب أب، كيك باك، هايب ثراست، جاك، مشي سريع، لف الجذع، ورفع الرجل الجانبي.', k:'تمارين مكتبه'},
   {q:'مبتدئ أبدأ بإيه؟', a:'التمارين المكتوب عليها «مبتدئ»: بلانك، كرنش أرضي، سكوات، جاك. ابدأ بمجموعتين بدل تلاتة.', k:'مبتدئ بدايه'},
   {q:'كام مرة في الأسبوع؟', a:'البداية المعتادة ٢–٣ مرات في الأسبوع مع يوم راحة بينهم. الزيادة تكون تدريجية.', k:'اسبوع مرات'},
   {q:'محتاج أدوات؟', a:'أغلب التمارين بوزن الجسم، من غير أدوات.', k:'ادوات اثقال'},
@@ -1386,6 +1426,9 @@ document.getElementById("saveCard").addEventListener("click",downloadCard);
       nm: f.name
     });
   });
+
+  /* العدد في الردود بيتحسب من مكتبة التمارين نفسها */
+  QA.forEach(e => { e.a = e.a.replace(/١٤ تمرين/g, nd(MOVES.length) + ' تمرين'); });
 
   /* ===== كورس «رحلتك» والروابط وكل حاجة في التطبيق ===== */
   const APPURL = 'https://magdymax2after-design.github.io/markaz-pharma/';
