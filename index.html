@@ -241,6 +241,8 @@ canvas#cardCanvas.show{display:block}
 .installbar b{display:block;font-size:13px;margin-bottom:2px}
 .installbar button{border:0;border-radius:11px;padding:9px 12px;font-family:inherit;font-weight:800;font-size:12.5px;background:#B7DE7B;color:#0A4433;cursor:pointer;white-space:nowrap}
 .installbar .x{background:transparent;color:#fff;opacity:.7;font-size:18px;padding:4px 6px}
+body.hasbar{padding-bottom:calc(180px + env(safe-area-inset-bottom))}
+body.hasbar .fab{opacity:0;pointer-events:none}
 .input-wrap{display:flex;align-items:center;gap:10px;min-height:52px;padding:0 14px;border:1.5px solid #DCE5DE;border-radius:14px;background:#FBFDFB}
 .input-wrap:focus-within{border-color:var(--brand-l);background:#fff}
 .input-wrap input{border:0;background:transparent;padding:0;min-height:48px}
@@ -2026,14 +2028,16 @@ document.getElementById("saveCard").addEventListener("click",downloadCard);
     try { if(localStorage.getItem(IKEY)) return; } catch(e){}
     if(hint) $("installHint").textContent = hint;
     bar.hidden = false;
+    document.body.classList.add("hasbar");
   }
+  function hideBar(){ if(bar) bar.hidden = true; document.body.classList.remove("hasbar"); }
   window.addEventListener("beforeinstallprompt", e => { e.preventDefault(); deferred = e; showBar("يفتح من غير نت وبضغطة واحدة."); });
   const ig = $("installGo"), ix = $("installX");
   if(ig) ig.addEventListener("click", async () => {
-    if(deferred){ deferred.prompt(); try { await deferred.userChoice; } catch(e){} deferred = null; bar.hidden = true; return; }
+    if(deferred){ deferred.prompt(); try { await deferred.userChoice; } catch(e){} deferred = null; hideBar(); return; }
     $("installHint").textContent = "من زر المشاركة في سفاري: اختار «إضافة إلى الشاشة الرئيسية».";
   });
-  if(ix) ix.addEventListener("click", () => { bar.hidden = true; try { localStorage.setItem(IKEY, "1"); } catch(e){} });
+  if(ix) ix.addEventListener("click", () => { hideBar(); try { localStorage.setItem(IKEY, "1"); } catch(e){} });
   if(/iPhone|iPad|iPod/.test(navigator.userAgent) && !isStandalone()) showBar("من زر المشاركة في سفاري: اختار «إضافة إلى الشاشة الرئيسية».");
 
   window.planShow = show;
@@ -2078,4 +2082,4 @@ if("serviceWorker" in navigator){
 }
 </script>
 </body>
-</html>
+  </html>
