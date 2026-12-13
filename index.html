@@ -210,6 +210,37 @@ canvas#cardCanvas.show{display:block}
 .qlog ol{margin:8px 0 0;padding-inline-start:18px;font-size:12.5px;color:#2C3A33;line-height:1.85}
 .qlog .acts{display:flex;gap:8px;margin-top:10px}
 .qlog .acts button{flex:1;border:1px solid #CFE6D6;background:#fff;color:var(--brand);border-radius:11px;padding:9px;font-size:12.5px;font-weight:700;font-family:inherit;cursor:pointer}
+/* ===== خطتي: النتيجة والأسبوع والتحدي ===== */
+.planbig{background:linear-gradient(135deg,#0A4433,#12866A);color:#fff;border-radius:20px;padding:20px 16px 18px;text-align:center;box-shadow:0 10px 24px rgba(10,68,51,.24);margin-bottom:12px}
+.planbig .num{display:block;font-size:54px;font-weight:800;line-height:1.02;letter-spacing:-1px}
+.planbig .lbl{display:block;font-size:13px;opacity:.92;margin-top:2px}
+.planbig .hint{display:block;font-size:11.5px;opacity:.85;margin-top:8px;line-height:1.6}
+.planrow{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
+.planstat{background:#fff;border:1px solid #EDF1ED;border-radius:14px;padding:11px 12px;box-shadow:var(--shadow)}
+.planstat span{display:block;font-size:11px;color:var(--muted);font-weight:600;line-height:1.4}
+.planstat b{font-size:17px}
+.chcard{border-radius:18px;padding:15px;background:#FFF8E8;border:1px solid #EBD9A8;margin-bottom:12px}
+.chcard .t{font-size:11.5px;font-weight:800;color:#8A6A16;letter-spacing:.2px}
+.chcard .q{font-size:15.5px;font-weight:700;margin:6px 0 10px;color:#3F3208;line-height:1.6}
+.chcard button{border:0;border-radius:12px;padding:11px 14px;font-family:inherit;font-weight:800;font-size:13.5px;cursor:pointer;background:var(--brand);color:#fff}
+.chcard.done{background:#EAF7EE;border-color:#BFE3CA}
+.chcard.done button{background:#fff;color:var(--brand);border:1.5px solid #BFE3CA}
+.day{border:1px solid #EDF1ED;border-radius:16px;background:#fff;margin-bottom:10px;overflow:hidden}
+.day>button{width:100%;background:none;border:0;padding:13px 14px;display:flex;align-items:center;gap:10px;text-align:right;font-family:inherit;color:inherit;cursor:pointer}
+.day>button b{font-size:15px}
+.day .dk{margin-inline-start:auto;font-size:12px;color:var(--muted);font-weight:700}
+.day .dbody{display:none;padding:0 14px 12px}
+.day.open .dbody{display:block}
+.meal{margin-top:10px}
+.meal .mt{font-size:12.5px;font-weight:800;color:var(--brand);margin-bottom:5px}
+.meal ul{margin:0;padding-inline-start:17px;font-size:13px;line-height:1.85;color:#2C3A33}
+.meal .mk{color:var(--muted);font-size:12px}
+.installbar{position:fixed;inset-inline:10px;bottom:calc(84px + env(safe-area-inset-bottom));z-index:36;background:#0E3B2E;color:#fff;border-radius:16px;padding:12px 13px;display:flex;align-items:center;gap:10px;box-shadow:0 10px 28px rgba(10,68,51,.35)}
+.installbar[hidden]{display:none}
+.installbar p{font-size:12px;line-height:1.6;margin:0;flex:1}
+.installbar b{display:block;font-size:13px;margin-bottom:2px}
+.installbar button{border:0;border-radius:11px;padding:9px 12px;font-family:inherit;font-weight:800;font-size:12.5px;background:#B7DE7B;color:#0A4433;cursor:pointer;white-space:nowrap}
+.installbar .x{background:transparent;color:#fff;opacity:.7;font-size:18px;padding:4px 6px}
 .input-wrap{display:flex;align-items:center;gap:10px;min-height:52px;padding:0 14px;border:1.5px solid #DCE5DE;border-radius:14px;background:#FBFDFB}
 .input-wrap:focus-within{border-color:var(--brand-l);background:#fff}
 .input-wrap input{border:0;background:transparent;padding:0;min-height:48px}
@@ -278,7 +309,7 @@ canvas#reportCanvas.show{display:block}
 </svg>
 
 <header class="topbar">
-  <div class="brandmark">
+  <div class="brandmark" data-go="home" role="button" tabindex="0" aria-label="الرئيسية" style="cursor:pointer">
     <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
       <path d="M10.5 13.5 5.6 18.4a3.6 3.6 0 0 1-5.1-5.1l4.9-4.9"/>
       <path d="M13.5 10.5l4.9-4.9a3.6 3.6 0 0 1 5.1 5.1l-4.9 4.9"/>
@@ -562,6 +593,79 @@ canvas#reportCanvas.show{display:block}
     </details>
   </section>
 
+  <!-- ===== خطتي (أول شاشة) ===== -->
+  <section class="screen" id="s-plan">
+    <h1 class="h-title">سعراتي وخطتي</h1>
+    <p class="lead">اكتب وزنك وطولك وسنك، ونطلعلك سعراتك اليومية وخطة أسبوع متظبطة على رقمك.</p>
+
+    <div class="panel" id="planForm">
+      <div class="row2">
+        <div class="field">
+          <label for="pw">الوزن</label>
+          <span class="input-wrap"><input id="pw" type="number" inputmode="decimal" min="20" max="350" step="0.1" placeholder="75"><span class="unit">كجم</span></span>
+        </div>
+        <div class="field">
+          <label for="ph">الطول</label>
+          <span class="input-wrap"><input id="ph" type="number" inputmode="decimal" min="100" max="250" step="0.1" placeholder="170"><span class="unit">سم</span></span>
+        </div>
+      </div>
+      <div class="row2">
+        <div class="field">
+          <label for="pa">السن</label>
+          <span class="input-wrap"><input id="pa" type="number" inputmode="numeric" min="20" max="90" step="1" placeholder="30"><span class="unit">سنة</span></span>
+        </div>
+        <div class="field">
+          <label>النوع</label>
+          <div class="seg">
+            <label class="seg-opt"><input type="radio" name="psex" value="m" checked><span>رجل</span></label>
+            <label class="seg-opt"><input type="radio" name="psex" value="f"><span>ست</span></label>
+          </div>
+        </div>
+      </div>
+      <div class="field">
+        <label for="pact">حركتك في اليوم</label>
+        <select id="pact">
+          <option value="1.2">قليل — شغل مكتبي أو حركة بسيطة</option>
+          <option value="1.55" selected>متوسط — مشي أو تمرين ٣–٤ مرات في الأسبوع</option>
+          <option value="1.725">عالي — شغل بدني أو تمرين يومي</option>
+        </select>
+      </div>
+      <button class="btn" id="planCalc" type="button">احسب سعراتي اليومية</button>
+      <p id="planErr" class="error" role="alert" hidden></p>
+      <p class="note" style="margin-top:10px">الحساب للبالغين ٢٠ سنة أو أكتر، بمعادلة Mifflin-St Jeor. البيانات بتتحفظ على موبايلك بس.</p>
+    </div>
+
+    <div id="planResult" hidden>
+      <div class="planbig">
+        <span class="num" id="planKcal">—</span>
+        <span class="lbl">سعرة في اليوم — هدفك</span>
+        <span class="hint" id="planHint"></span>
+      </div>
+      <div class="planrow">
+        <div class="planstat"><span>احتياجك اليومي</span><b id="planTdee">—</b></div>
+        <div class="planstat"><span>وزنك الحالي</span><b id="planW">—</b></div>
+      </div>
+      <button class="btn" id="planShare" type="button">شارك رقمي</button>
+      <button class="btn ghost small" id="planWeekBtn" type="button" style="margin-top:8px">شوف خطة الأسبوع</button>
+      <button class="btn ghost small" id="planEdit" type="button" style="margin-top:8px">عدّل بياناتي</button>
+      <div class="disclaimer" style="margin-top:10px">الرقم تقديري بمعادلة على وزنك وطولك وسنك — مش قياس ومش خطة علاجية. لو عندك مرض مزمن أو بتاخد أدوية أو حامل/مرضع، لازم دكتور.</div>
+    </div>
+
+    <div class="chcard" id="chCard" hidden>
+      <div class="t">تحدي النهاردة</div>
+      <div class="q" id="chText">—</div>
+      <button type="button" id="chDone">خلصته ✓</button>
+    </div>
+  </section>
+
+  <!-- ===== خطة الأسبوع ===== -->
+  <section class="screen" id="s-week">
+    <h1 class="h-title">خطة أسبوعك</h1>
+    <p class="lead" id="weekLead">٧ أيام × ٣ وجبات، متظبطة على سعراتك. اضغط على اليوم تشوف وجباته.</p>
+    <div id="weekList"></div>
+    <div class="disclaimer">الكميات تقديرية على أكل البيت المصري، والسعرات محسوبة من نفس أرقام التطبيق. لو مش لاقي حاجة من اللي في الخطة، بدّلها بحاجة بنفس السعرات. أي حالة مرضية أو حمل أو أدوية: الخطة لازم تتراجع مع دكتور.</div>
+  </section>
+
   <!-- ===== MOVE ===== -->
   <section class="screen" id="s-move">
     <h1 class="h-title">مكتبة التمارين</h1>
@@ -572,9 +676,9 @@ canvas#reportCanvas.show{display:block}
 </main>
 
 <nav class="tabbar" id="tabbar">
-  <button data-go="home" class="on">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5.5 9.5V20h13V9.5"/></svg>
-    الرئيسية
+  <button data-go="plan" class="on">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21c4 0 6.5-2.6 6.5-6.2 0-3.4-2.2-5.6-3.7-7.5C13.5 5.6 13 4 13 2c-2.4 1.7-4 4.2-4 6.4 0 .9.2 1.6.2 1.6S8 9.2 7 7.6C5.8 9.3 5.5 11.3 5.5 13.4 5.5 18 8 21 12 21z"/></svg>
+    خطتي
   </button>
   <button data-go="move">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 9v6M20 9v6M7 6.5v11M17 6.5v11M7 12h10"/></svg>
@@ -593,6 +697,12 @@ canvas#reportCanvas.show{display:block}
     الكارت
   </button>
 </nav>
+
+<div class="installbar" id="installBar" hidden>
+  <p><b>حط التطبيق على الشاشة الرئيسية</b><span id="installHint">يفتح من غير نت وبضغطة واحدة.</span></p>
+  <button type="button" id="installGo">أضف</button>
+  <button type="button" class="x" id="installX" aria-label="قفل">×</button>
+</div>
 
 <button class="fab" id="fabChat" type="button" data-go="chat" aria-label="افتح شات مساعد مركز فارما">
   <svg class="botav" viewBox="0 0 48 48" aria-hidden="true"><use href="#botav-sym"></use></svg>
@@ -636,7 +746,7 @@ const MOVES = [
 ];
 
 /* ================= التوجيه ================= */
-const screens = ["home","dishes","bmi","card","move","chat"];
+const screens = ["plan","week","home","dishes","bmi","card","move","chat"];
 function go(name){
   screens.forEach(s=>{
     document.getElementById("s-"+s).classList.toggle("active", s===name);
@@ -654,7 +764,7 @@ document.querySelectorAll("[data-go]").forEach(el=>{
   el.addEventListener("click",()=>go(el.dataset.go));
 });
 const start = (location.hash||"").replace("#","");
-go(screens.includes(start)?start:"home");
+go(screens.includes(start)?start:"plan");
 
 /* ================= الأطباق ================= */
 const dishList = document.getElementById("dishList");
@@ -1681,6 +1791,253 @@ document.getElementById("saveCard").addEventListener("click",downloadCard);
   let started = false;
   window.chatStart = () => { if(started) return; started = true; bubble(WELCOME,'bot'); };
   if(location.hash === '#chat') window.chatStart();
+})();
+
+/* ================= خطتي: السعرات + خطة الأسبوع + التحدي ================= */
+(() => {
+  const KEY = "mp_plan_v1", CKEY = "mp_chal_v1", IKEY = "mp_install_v1";
+  const $ = id => document.getElementById(id);
+  const nf = v => fmt(Math.round(v));
+
+  /* سعرة لكل ١٠٠ جم — نفس أرقام التطبيق (USDA) */
+  const K = { فول:136, عيش:275, قريش:81, سلطه:20, خضار:65, فراخ:239, سمك:128, لحمة:302, كبده:191,
+              عدس:116, لوبيا:127, حمص:164, رز:130, مكرونه:158, بيض:155, جبنه:265, زبادي:61, تونه:116,
+              ملوخيه:51, طعميه:333 };
+
+  const WEEK = [
+    { d:"السبت", meals:[
+      { t:"فطار", fix:[["فول مدمس","فول",250],["جبنة قريش","قريش",50],["سلطة خضرا","سلطه",100]], carb:["عيش بلدي","عيش",0.28] },
+      { t:"غدا",  fix:[["فراخ مشوية","فراخ",150],["بامية بالصلصة","خضار",200]], carb:["رز أبيض","رز",0.40] },
+      { t:"عشا",  fix:[["بيض مسلوق (٢)","بيض",100],["جبنة بيضاء","جبنه",30],["سلطة خضرا","سلطه",100]], carb:["عيش بلدي","عيش",0.32] }
+    ]},
+    { d:"الأحد", meals:[
+      { t:"فطار", fix:[["بيض مسلوق (٢)","بيض",100],["جبنة قريش","قريش",50],["سلطة خضرا","سلطه",100]], carb:["عيش بلدي","عيش",0.28] },
+      { t:"غدا",  fix:[["سمك بلطي مشوي","سمك",150],["ملوخية","ملوخيه",300]], carb:["رز أبيض","رز",0.40] },
+      { t:"عشا",  fix:[["زبادي","زبادي",170],["جبنة بيضاء","جبنه",30],["سلطة خضرا","سلطه",100]], carb:["عيش بلدي","عيش",0.32] }
+    ]},
+    { d:"الاتنين", meals:[
+      { t:"فطار", fix:[["فول مدمس","فول",200],["طعمية (قرص صغير)","طعميه",40]], carb:["عيش بلدي","عيش",0.30] },
+      { t:"غدا",  fix:[["لحمة مشوية","لحمة",150],["بامية بالصلصة","خضار",200]], carb:["مكرونة بالصلصة","مكرونه",0.40] },
+      { t:"عشا",  fix:[["تونة مصفاة","تونه",120],["سلطة خضرا","سلطه",100]], carb:["عيش بلدي","عيش",0.30] }
+    ]},
+    { d:"الثلاثاء", meals:[
+      { t:"فطار", fix:[["جبنة قريش","قريش",100],["بيضة مسلوقة","بيض",50]], carb:["عيش بلدي","عيش",0.28] },
+      { t:"غدا",  fix:[["كبدة","كبده",100],["خضار مطبوخ","خضار",200]], carb:["رز أبيض","رز",0.40] },
+      { t:"عشا",  fix:[["فول مدمس","فول",200],["جبنة بيضاء","جبنه",30]], carb:["عيش بلدي","عيش",0.32] }
+    ]},
+    { d:"الأربع", meals:[
+      { t:"فطار", fix:[["فول مدمس","فول",250],["سلطة خضرا","سلطه",100]], carb:["عيش بلدي","عيش",0.28] },
+      { t:"غدا",  fix:[["عدس","عدس",250],["سلطة خضرا","سلطه",100]], carb:["رز أبيض","رز",0.40] },
+      { t:"عشا",  fix:[["جبنة قريش","قريش",100],["زبادي","زبادي",170]], carb:["عيش بلدي","عيش",0.32] }
+    ]},
+    { d:"الخميس", meals:[
+      { t:"فطار", fix:[["بيض مسلوق (٢)","بيض",100],["جبنة قريش","قريش",50]], carb:["عيش بلدي","عيش",0.28] },
+      { t:"غدا",  fix:[["فراخ مشوية","فراخ",150],["خضار مطبوخ","خضار",200]], carb:["مكرونة بالصلصة","مكرونه",0.40] },
+      { t:"عشا",  fix:[["تونة مصفاة","تونه",120],["سلطة خضرا","سلطه",100]], carb:["عيش بلدي","عيش",0.32] }
+    ]},
+    { d:"الجمعة", meals:[
+      { t:"فطار", fix:[["فول مدمس","فول",200],["جبنة بيضاء","جبنه",30]], carb:["عيش بلدي","عيش",0.28] },
+      { t:"غدا",  fix:[["سمك بلطي مشوي","سمك",150],["سلطة خضرا","سلطه",100]], carb:["رز أبيض","رز",0.40] },
+      { t:"عشا",  fix:[["لوبيا","لوبيا",200],["سلطة خضرا","سلطه",100]], carb:["عيش بلدي","عيش",0.32] }
+    ]}
+  ];
+
+  const CH = ["امشي ٢٠ دقيقة","اشرب ٨ كبايات مية","متعشيش بعد ٩","٥ دقايق تمارين الصبح",
+    "٥٠٠٠ خطوة","كل طبقك فيه خضار","نام ٧ ساعات","بلانك ٣٠ ثانية × ٣","قلل السكر في الشاي",
+    "اطلع السلم بدل الأسانسير","فطار فيه بروتين","١٠ دقايق مشي بعد الغدا",
+    "جرّب تمرين جديد من المكتبة","سجّل أكلك النهاردة كله"];
+
+  const read = () => { try { return JSON.parse(localStorage.getItem(KEY) || "null"); } catch(e){ return null; } };
+  const save = o => { try { localStorage.setItem(KEY, JSON.stringify(o)); } catch(e){} };
+
+  function calc(d){
+    const bmr = 10*d.w + 6.25*d.h - 5*d.age + (d.sex === "m" ? 5 : -161);
+    const tdee = Math.round(bmr * d.act);
+    const floor = d.sex === "f" ? 1200 : 1500;
+    const goal = Math.max(Math.round(tdee - 500), floor);
+    return { tdee, floor, goal, safe: tdee - 500 >= floor };
+  }
+
+  /* ---------- شاشة النتيجة ---------- */
+  function show(){
+    const p = read();
+    const form = $("planForm"), res = $("planResult");
+    if(!p){ if(form) form.hidden = false; if(res) res.hidden = true; renderChallenge(); return; }
+    const c = calc(p);
+    if(form) form.hidden = true;
+    if(res) res.hidden = false;
+    $("planKcal").textContent = nf(c.goal);
+    $("planTdee").textContent = nf(c.tdee) + " سعرة";
+    $("planW").textContent = nf(p.w) + " كجم";
+    $("planHint").textContent = c.safe
+      ? "احتياجك " + nf(c.tdee) + " سعرة، وهدفك أقل بـ٥٠٠ سعرة ≈ نص كيلو في الأسبوع."
+      : "الرقم المحسوب أقل من الحد الآمن (" + nf(c.floor) + " سعرة)، فبنعرضلك الحد الآمن — والنزول هنا لازم يكون مع دكتور.";
+    renderChallenge();
+    renderWeek(c.goal);
+  }
+
+  function fillForm(p){
+    if(!p) return;
+    $("pw").value = p.w; $("ph").value = p.h; $("pa").value = p.age;
+    document.querySelectorAll('input[name="psex"]').forEach(r => { r.checked = (r.value === p.sex); });
+    $("pact").value = String(p.act);
+  }
+
+  const calcBtn = $("planCalc");
+  if(calcBtn) calcBtn.addEventListener("click", () => {
+    const w = Number($("pw").value), h = Number($("ph").value), age = Number($("pa").value);
+    const sex = (document.querySelector('input[name="psex"]:checked') || {}).value || "m";
+    const act = Number($("pact").value) || 1.55;
+    const err = $("planErr");
+    let msg = "";
+    if(!w || w < 20 || w > 350) msg = "اكتب وزن بين ٢٠ و٣٥٠ كجم.";
+    else if(!h || h < 100 || h > 250) msg = "اكتب طول بين ١٠٠ و٢٥٠ سم.";
+    else if(!age || age < 20) msg = "الحساب للبالغين ٢٠ سنة أو أكتر — الأصغر من كده التقييم لازم يكون مع دكتور.";
+    else if(age > 90) msg = "السن من ٢٠ لـ٩٠ في الحاسبة دي.";
+    if(msg){ err.textContent = msg; err.hidden = false; return; }
+    err.hidden = true;
+    const data = { w: Math.round(w*10)/10, h: Math.round(h*10)/10, age: Math.round(age), sex, act, ts: Date.now() };
+    save(data);
+    show();
+    window.scrollTo({ top: 0, behavior: "instant" });
+  });
+
+  const editBtn = $("planEdit");
+  if(editBtn) editBtn.addEventListener("click", () => {
+    fillForm(read());
+    $("planResult").hidden = true;
+    $("planForm").hidden = false;
+    window.scrollTo({ top: 0, behavior: "instant" });
+  });
+
+  const weekBtn = $("planWeekBtn");
+  if(weekBtn) weekBtn.addEventListener("click", () => { show(); go("week"); });
+
+  /* ---------- خطة الأسبوع ---------- */
+  function mealOf(m, goal){
+    let fixed = 0;
+    m.fix.forEach(f => { fixed += K[f[1]] * f[2] / 100; });
+    const perG = K[m.carb[1]] / 100;
+    let g = Math.round(((goal * m.carb[2] - fixed) / perG) / 10) * 10;
+    g = Math.max(25, Math.min(600, g));
+    const items = m.fix.map(f => ({ n: f[0], g: f[2], kcal: K[f[1]] * f[2] / 100 }));
+    items.push({ n: m.carb[0], g: g, kcal: K[m.carb[1]] * g / 100 });
+    return { items: items, total: items.reduce((a, b) => a + b.kcal, 0) };
+  }
+
+  function renderWeek(goal){
+    const box = $("weekList");
+    if(!box) return;
+    const lead = $("weekLead");
+    if(goal && lead) lead.innerHTML = "٧ أيام × ٣ وجبات، متظبطة على <b>" + nf(goal) + " سعرة</b> في اليوم. اضغط على اليوم تشوف وجباته.";
+    box.innerHTML = WEEK.map((day, i) => {
+      const meals = day.meals.map(m => mealOf(m, goal || 1800));
+      const total = meals.reduce((a, b) => a + b.total, 0);
+      return '<div class="day' + (i === 0 ? " open" : "") + '">' +
+        '<button type="button" class="dbtn"><b>' + day.d + '</b><span class="dk">' + nf(total) + ' سعرة</span>' +
+        '<svg class="chev" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" style="margin-inline-start:8px"><path d="M6 9l6 6 6-6"/></svg></button>' +
+        '<div class="dbody">' + meals.map((mm, j) => '<div class="meal"><div class="mt">' + day.meals[j].t + ' — ' + nf(mm.total) + ' سعرة</div><ul>' +
+          mm.items.map(it => '<li>' + it.n + ' <span class="mk">(' + nf(it.g) + ' جم · ' + nf(it.kcal) + ' سعرة)</span></li>').join('') +
+          '</ul></div>').join('') + '</div></div>';
+    }).join("");
+    box.querySelectorAll(".dbtn").forEach(b => b.addEventListener("click", () => b.parentElement.classList.toggle("open")));
+  }
+
+  /* ---------- تحدي اليوم ---------- */
+  function dayKey(){
+    const d = new Date();
+    return d.getFullYear() + "-" + (d.getMonth() + 1) + "-" + d.getDate();
+  }
+  function dayIndex(){
+    const d = new Date();
+    const start = new Date(d.getFullYear(), 0, 0);
+    return Math.floor((d - start) / 86400000);
+  }
+  function readChal(){ try { return JSON.parse(localStorage.getItem(CKEY) || "{}"); } catch(e){ return {}; } }
+  function renderChallenge(){
+    const card = $("chCard"), txt = $("chText"), btn = $("chDone");
+    if(!card) return;
+    const idx = dayIndex() % CH.length;
+    const key = dayKey();
+    const st = readChal();
+    const done = st.d === key && st.idx === idx;
+    txt.textContent = CH[idx];
+    card.hidden = false;
+    card.classList.toggle("done", done);
+    btn.textContent = done ? "تم ✓ (بكرة تحدي جديد)" : "خلصته ✓";
+    btn.disabled = done;
+    btn.onclick = () => {
+      try { localStorage.setItem(CKEY, JSON.stringify({ d: key, idx: idx })); } catch(e){}
+      renderChallenge();
+    };
+  }
+
+  /* ---------- مشاركة كارت الصورة ---------- */
+  function share(){
+    const p = read();
+    if(!p) return;
+    const c = calc(p);
+    const cv = document.createElement("canvas");
+    cv.width = 1080; cv.height = 1350;
+    const x = cv.getContext("2d");
+    const g = x.createLinearGradient(0, 0, 1080, 1350);
+    g.addColorStop(0, "#0A4433"); g.addColorStop(1, "#12866A");
+    x.fillStyle = g; x.fillRect(0, 0, 1080, 1350);
+    x.fillStyle = "rgba(255,255,255,.10)";
+    x.beginPath(); x.arc(900, 240, 260, 0, Math.PI * 2); x.fill();
+    x.beginPath(); x.arc(140, 1180, 220, 0, Math.PI * 2); x.fill();
+    x.textAlign = "center"; x.fillStyle = "#FFFFFF";
+    x.font = "700 44px 'Segoe UI', Tahoma, sans-serif";
+    x.fillText("مركز فارما", 540, 190);
+    x.fillStyle = "rgba(255,255,255,.82)"; x.font = "400 28px 'Segoe UI', Tahoma, sans-serif";
+    x.fillText("سعراتي اليومية", 540, 420);
+    x.fillStyle = "#B7DE7B"; x.font = "800 210px 'Segoe UI', Tahoma, sans-serif";
+    x.fillText(nf(c.goal), 540, 640);
+    x.fillStyle = "#FFFFFF"; x.font = "700 40px 'Segoe UI', Tahoma, sans-serif";
+    x.fillText("سعرة في اليوم", 540, 720);
+    x.fillStyle = "rgba(255,255,255,.9)"; x.font = "400 30px 'Segoe UI', Tahoma, sans-serif";
+    x.fillText("وزني " + nf(p.w) + " كجم · طولي " + nf(p.h) + " سم", 540, 810);
+    x.fillText("احتياجي " + nf(c.tdee) + " سعرة · هدفي أقل بـ٥٠٠", 540, 862);
+    x.fillStyle = "rgba(255,255,255,.72)"; x.font = "400 24px 'Segoe UI', Tahoma, sans-serif";
+    x.fillText("أرقام تقديرية بمعادلة Mifflin-St Jeor — للاسترشاد", 540, 1200);
+    x.fillText("magdymax2after-design.github.io/markaz-pharma", 540, 1248);
+    const done = blob => {
+      const file = new File([blob], "markaz-pharma.png", { type: "image/png" });
+      if(navigator.canShare && navigator.canShare({ files: [file] })){
+        navigator.share({ files: [file], text: "سعراتي اليومية — مركز فارما" }).catch(() => {});
+      } else {
+        const a = document.createElement("a");
+        a.download = "markaz-pharma.png";
+        a.href = cv.toDataURL("image/png");
+        a.click();
+      }
+    };
+    if(cv.toBlob) cv.toBlob(done, "image/png"); else done(null);
+  }
+  const sh = $("planShare");
+  if(sh) sh.addEventListener("click", share);
+
+  /* ---------- تنبيه التثبيت ---------- */
+  let deferred = null;
+  const bar = $("installBar");
+  const isStandalone = () => window.matchMedia("(display-mode: standalone)").matches || navigator.standalone;
+  function showBar(hint){
+    if(!bar || isStandalone()) return;
+    try { if(localStorage.getItem(IKEY)) return; } catch(e){}
+    if(hint) $("installHint").textContent = hint;
+    bar.hidden = false;
+  }
+  window.addEventListener("beforeinstallprompt", e => { e.preventDefault(); deferred = e; showBar("يفتح من غير نت وبضغطة واحدة."); });
+  const ig = $("installGo"), ix = $("installX");
+  if(ig) ig.addEventListener("click", async () => {
+    if(deferred){ deferred.prompt(); try { await deferred.userChoice; } catch(e){} deferred = null; bar.hidden = true; return; }
+    $("installHint").textContent = "من زر المشاركة في سفاري: اختار «إضافة إلى الشاشة الرئيسية».";
+  });
+  if(ix) ix.addEventListener("click", () => { bar.hidden = true; try { localStorage.setItem(IKEY, "1"); } catch(e){} });
+  if(/iPhone|iPad|iPod/.test(navigator.userAgent) && !isStandalone()) showBar("من زر المشاركة في سفاري: اختار «إضافة إلى الشاشة الرئيسية».");
+
+  window.planShow = show;
+  show();
 })();
 
 /* ================= PWA ================= */
