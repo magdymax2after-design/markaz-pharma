@@ -1,4 +1,4 @@
-const CACHE = "markaz-pharma-v14";
+const CACHE = "markaz-pharma-v15";
 const ASSETS = ["./", "./index.html", "./rehla.html", "./credits.html", "./manifest.webmanifest"];
 
 self.addEventListener("install", (e) => {
