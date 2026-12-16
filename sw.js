@@ -1,5 +1,5 @@
-const CACHE = "markaz-pharma-v12";
-const ASSETS = ["./", "./index.html", "./rehla.html", "./manifest.webmanifest"];
+const CACHE = "markaz-pharma-v13";
+const ASSETS = ["./", "./index.html", "./rehla.html", "./credits.html", "./manifest.webmanifest"];
 
 self.addEventListener("install", (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(ASSETS)).then(() => self.skipWaiting()));

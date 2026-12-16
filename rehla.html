@@ -67,6 +67,15 @@ main{padding:14px 14px 8px;max-width:640px;margin:0 auto}
 }
 .herofacts b{display:block;font-size:17px;line-height:1.2}
 .herofacts span{font-size:11px;opacity:.85}
+.hero{padding:0;overflow:hidden}
+.hero-photo{display:block;width:100%;height:210px;object-fit:cover}
+.hero-in{padding:16px 18px 18px}
+.sect{display:block;width:100%;max-height:190px;object-fit:cover;border-radius:14px;margin-bottom:12px}
+.reveal{opacity:0;transform:translateY(12px);transition:opacity .5s cubic-bezier(.2,.7,.3,1),transform .5s cubic-bezier(.2,.7,.3,1)}
+.reveal.in{opacity:1;transform:none}
+.cta{transition:transform .15s ease,box-shadow .2s ease}
+.cta:active{transform:scale(.985)}
+@media (prefers-reduced-motion: reduce){.reveal{opacity:1;transform:none;transition:none}.cta:active{transform:none}}
 .panel{background:var(--surface);border-radius:var(--radius);box-shadow:var(--shadow);border:1px solid #EDF1ED;padding:15px;margin-bottom:12px}
 .panel h2{font-size:17px;margin-bottom:10px}
 .panel h3{font-size:15px;margin-bottom:8px}
@@ -162,13 +171,16 @@ details p{font-size:13px;color:var(--muted);margin-top:9px;line-height:1.7}
 <main>
 
   <section class="hero">
-    <span class="badge">برنامج متابعة</span>
-    <h1>«رحلتك»</h1>
-    <p>٤ أسابيع متابعة على أكل البيت المصري، وبعدهم مرحلة تثبيت عشان الوزن ميرجعش.</p>
-    <div class="herofacts">
-      <div><b>٤</b><span>أسابيع متابعة</span></div>
-      <div><b>شهرين</b><span>رسائل كل أسبوعين</span></div>
-      <div><b>٥٠</b><span>حالة مجانًا</span></div>
+    <img class="hero-photo" src="img/p_hero.webp" alt="سفرة أكل بيت مصري: فول وطعمية وعيش وجبنة" width="900" height="560" fetchpriority="high" decoding="async">
+    <div class="hero-in">
+      <span class="badge">برنامج متابعة</span>
+      <h1>«رحلتك»</h1>
+      <p>٤ أسابيع متابعة على أكل البيت المصري، وبعدهم مرحلة تثبيت عشان الوزن ميرجعش.</p>
+      <div class="herofacts">
+        <div><b>٤</b><span>أسابيع متابعة</span></div>
+        <div><b>شهرين</b><span>رسائل كل أسبوعين</span></div>
+        <div><b>٥٠</b><span>حالة مجانًا</span></div>
+      </div>
     </div>
   </section>
 
@@ -209,6 +221,7 @@ details p{font-size:13px;color:var(--muted);margin-top:9px;line-height:1.7}
   </section>
 
   <section class="panel">
+    <img class="sect" src="img/p_cook.webp" alt="طبخ خضار في طاسة" width="900" height="560" loading="lazy" decoding="async">
     <h2>بيمشي إزاي</h2>
     <div class="steps">
       <div class="step">
@@ -318,7 +331,7 @@ details p{font-size:13px;color:var(--muted);margin-top:9px;line-height:1.7}
     <p>للبرنامج كامل: خطة شخصية + ٤ أسابيع متابعة + شهرين رسائل + خطة تثبيت.<br>الدفع اتصالات كاش، وتفاصيل الدفع بتتبعت في الخاص.</p>
   </section>
 
-  <p class="footnote">مفيش أي تتبع ولا تحليلات ولا إعلانات في الصفحة دي. البرنامج متابعة تغذية، مش تشخيص ولا علاج.</p>
+  <p class="footnote">مفيش أي تتبع ولا تحليلات ولا إعلانات في الصفحة دي. البرنامج متابعة تغذية، مش تشخيص ولا علاج. · <a href="credits.html" style="color:var(--brand);font-weight:600">مصادر الصور</a></p>
 
 </main>
 
@@ -326,5 +339,17 @@ details p{font-size:13px;color:var(--muted);margin-top:9px;line-height:1.7}
   <a class="cta" href="https://www.facebook.com/profile.php?id=100063496466899">سجل — ابعت «كورس» للصفحة</a>
 </div>
 
+<script>
+(function(){
+  const reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const els = document.querySelectorAll(".hero, .free, .panel, .safety, .price, details");
+  if(reduce || !("IntersectionObserver" in window)){ return; }
+  const io = new IntersectionObserver(entries=>{
+    entries.forEach(en=>{ if(en.isIntersecting){ en.target.classList.add("in"); io.unobserve(en.target); } });
+  }, {rootMargin:"0px 0px -6% 0px", threshold:.06});
+  els.forEach(el=>{ el.classList.add("reveal"); io.observe(el); });
+})();
+</script>
+</body>
 </body>
 </html>
