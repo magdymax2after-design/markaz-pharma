@@ -1,0 +1,430 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>«رحلتك» — برنامج متابعة 4 أسابيع | مركز فارما</title>
+<meta name="description" content="كورس «رحلتك» من مركز فارما: برنامج متابعة 4 أسابيع على أكل البيت المصري، وبعده مرحلة تثبيت. أول 50 حالة مجانًا.">
+<meta name="theme-color" content="#0E3B2E">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="مركز فارما">
+<style>
+:root{
+  --brand:#0E5C46;
+  --brand-d:#0A4433;
+  --brand-l:#12866A;
+  --lime:#B7DE7B;
+  --gold:#E3B23C;
+  --ink:#12211B;
+  --muted:#5F7168;
+  --line:#E2E8E3;
+  --bg:#F4F7F3;
+  --surface:#FFFFFF;
+  --radius:18px;
+  --shadow:0 6px 20px rgba(14,59,46,.08);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{
+  font-family:"Segoe UI","Noto Kufi Arabic","Noto Naskh Arabic",Tahoma,"Geeza Pro",system-ui,sans-serif;
+  background:var(--bg);color:var(--ink);font-size:16px;line-height:1.6;
+  padding-bottom:calc(92px + env(safe-area-inset-bottom));
+  -webkit-font-smoothing:antialiased;
+}
+h1,h2,h3,p{margin:0}
+a{color:inherit;text-decoration:none}
+.topbar{
+  position:sticky;top:0;z-index:20;
+  background:linear-gradient(135deg,var(--brand-d),var(--brand-l));
+  color:#fff;padding:calc(12px + env(safe-area-inset-top)) 16px 14px;
+  display:flex;align-items:center;gap:10px;
+  box-shadow:0 2px 12px rgba(10,68,51,.25);
+}
+.topbar .back{
+  width:36px;height:36px;border-radius:12px;background:rgba(255,255,255,.16);
+  display:grid;place-items:center;flex:0 0 auto;
+}
+.brandname{font-weight:700;font-size:17px;letter-spacing:.2px}
+.brandsub{font-size:11.5px;opacity:.82;margin-top:-2px}
+main{padding:14px 14px 8px;max-width:640px;margin:0 auto}
+.hero{
+  background:linear-gradient(150deg,var(--brand-d),var(--brand-l) 70%,#17A567);
+  color:#fff;border-radius:22px;padding:20px 18px 16px;
+  box-shadow:0 10px 26px rgba(10,68,51,.22);margin-bottom:14px;
+}
+.badge{
+  display:inline-block;font-size:11.5px;font-weight:700;
+  background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.28);
+  border-radius:999px;padding:3px 10px;margin-bottom:10px;
+}
+.hero h1{font-size:30px;line-height:1.15;font-weight:800;letter-spacing:-.4px}
+.hero p{font-size:14px;opacity:.93;margin-top:8px}
+.herofacts{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:16px}
+.herofacts div{
+  background:rgba(255,255,255,.13);border-radius:14px;padding:9px 6px;text-align:center;
+}
+.herofacts b{display:block;font-size:17px;line-height:1.2}
+.herofacts span{font-size:11px;opacity:.85}
+.hero{padding:0;overflow:hidden}
+.hero-photo{display:block;width:100%;height:210px;object-fit:cover}
+.hero-in{padding:16px 18px 18px}
+.sect{display:block;width:100%;max-height:190px;object-fit:cover;border-radius:14px;margin-bottom:12px}
+.reveal{opacity:0;transform:translateY(12px);transition:opacity .5s cubic-bezier(.2,.7,.3,1),transform .5s cubic-bezier(.2,.7,.3,1)}
+.reveal.in{opacity:1;transform:none}
+.cta{transition:transform .15s ease,box-shadow .2s ease}
+.cta:active{transform:scale(.985)}
+@media (prefers-reduced-motion: reduce){.reveal{opacity:1;transform:none;transition:none}.cta:active{transform:none}}
+.panel{background:var(--surface);border-radius:var(--radius);box-shadow:var(--shadow);border:1px solid #EDF1ED;padding:15px;margin-bottom:12px}
+.panel h2{font-size:17px;margin-bottom:10px}
+.panel h3{font-size:15px;margin-bottom:8px}
+.lead{font-size:14px;color:var(--muted);margin:0 2px 12px}
+.note{font-size:12.5px;color:var(--muted);line-height:1.7}
+.note b{color:var(--ink)}
+.free{
+  background:linear-gradient(160deg,#FFF8E6,#FDF0D2);
+  border:1px solid #F0DFAE;border-radius:var(--radius);
+  padding:15px;margin-bottom:12px;box-shadow:var(--shadow);
+}
+.free .tag{
+  display:inline-block;background:var(--gold);color:#3A2A05;font-size:11.5px;font-weight:800;
+  border-radius:999px;padding:3px 10px;margin-bottom:8px;
+}
+.free h2{font-size:17px;margin-bottom:6px}
+.free p{font-size:13.5px;color:#5A4A22;line-height:1.65}
+.list{display:flex;flex-direction:column;gap:11px}
+.item{display:flex;gap:11px;align-items:flex-start}
+.item .ico{
+  width:34px;height:34px;border-radius:11px;background:#EAF3EC;color:var(--brand);
+  display:grid;place-items:center;flex:0 0 auto;margin-top:2px;
+}
+.item b{display:block;font-size:14.5px;margin-bottom:2px}
+.item span{font-size:13px;color:var(--muted);line-height:1.6}
+.steps{display:flex;flex-direction:column;gap:0}
+.step{display:flex;gap:12px;padding-bottom:14px;position:relative}
+.step:last-child{padding-bottom:0}
+.step .num{
+  width:28px;height:28px;border-radius:50%;background:var(--brand);color:#fff;
+  font-size:13px;font-weight:700;display:grid;place-items:center;flex:0 0 auto;z-index:1;
+}
+.step:not(:last-child)::before{
+  content:"";position:absolute;inset-inline-start:13.5px;top:28px;bottom:0;width:1px;background:var(--line);
+}
+.step b{display:block;font-size:14.5px;margin-bottom:2px}
+.step span{font-size:13px;color:var(--muted);line-height:1.6}
+table.cmp{width:100%;border-collapse:collapse;font-size:13px}
+table.cmp th,table.cmp td{padding:9px 6px;text-align:right;border-bottom:1px solid var(--line);vertical-align:top}
+table.cmp th{font-size:12px;color:var(--muted);font-weight:700}
+table.cmp tr:last-child td{border-bottom:none}
+table.cmp td:first-child{font-weight:600;width:44%}
+.yes{color:var(--brand);font-weight:700}
+.no{color:#9AA8A0}
+.safety{background:#FDF3EE;border:1px solid #F3D8C9;border-radius:var(--radius);padding:15px;margin-bottom:12px}
+.safety h2{font-size:16px;margin-bottom:8px;color:#8A3B1C}
+.safety p{font-size:13px;color:#7A4630;line-height:1.7}
+.safety ul{margin:8px 0 0;padding-inline-start:18px;font-size:13px;color:#7A4630;line-height:1.8}
+details{background:var(--surface);border:1px solid #EDF1ED;border-radius:14px;padding:12px 14px;margin-bottom:8px;box-shadow:var(--shadow)}
+details summary{font-size:14px;font-weight:600;cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:10px;align-items:center}
+details summary::-webkit-details-marker{display:none}
+details summary::after{content:"+";color:var(--brand);font-weight:700;font-size:18px;line-height:1}
+details[open] summary::after{content:"−"}
+details p{font-size:13px;color:var(--muted);margin-top:9px;line-height:1.7}
+.cta{
+  display:block;width:100%;text-align:center;background:var(--brand);color:#fff;
+  border:0;border-radius:14px;padding:14px;font-size:15.5px;font-weight:700;
+  box-shadow:0 6px 18px rgba(14,92,70,.25);
+}
+.cta.ghost{background:#fff;color:var(--brand);border:1.5px solid var(--brand);box-shadow:none}
+.cta-sub{font-size:12px;color:var(--muted);text-align:center;margin-top:8px;line-height:1.6}
+.price{
+  background:linear-gradient(160deg,#0A4433,#0E5C46);color:#fff;border-radius:22px;
+  padding:20px 18px;text-align:center;box-shadow:0 10px 26px rgba(10,68,51,.22);margin:16px 0 12px;
+}
+.price h2{font-size:16px;font-weight:600;opacity:.9}
+.price .amount{font-size:34px;font-weight:800;margin:6px 0 2px;letter-spacing:-.5px}
+.price .amount small{font-size:15px;font-weight:600;opacity:.85}
+.price p{font-size:12.5px;opacity:.85;line-height:1.7;margin-top:8px}
+.footnote{font-size:11.5px;color:var(--muted);text-align:center;line-height:1.7;padding:4px 10px 10px}
+.bottombar{
+  position:fixed;inset-inline:0;bottom:0;z-index:30;
+  background:rgba(255,255,255,.94);backdrop-filter:blur(8px);
+  border-top:1px solid var(--line);
+  padding:10px 14px calc(10px + env(safe-area-inset-bottom));
+  display:flex;gap:10px;align-items:center;max-width:640px;margin:0 auto;
+}
+.bottombar .cta{padding:12px;font-size:14.5px}
+
+/* exercise library */
+.exgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:4px}
+.excard{position:relative;display:block;width:100%;aspect-ratio:4/5;border-radius:12px;border:1px solid var(--line);
+background:linear-gradient(160deg,#0E3B2E,#12866A);color:#fff;padding:0;overflow:hidden;cursor:pointer;
+font-family:inherit;text-align:right}
+.excard .explay{position:absolute;inset:0;display:grid;place-items:center;font-size:20px;color:#fff;opacity:.92}
+.excard .exname{position:absolute;bottom:0;right:0;left:0;padding:5px 6px;font-size:11.5px;font-weight:700;
+background:linear-gradient(0deg,rgba(0,0,0,.62),rgba(0,0,0,0));line-height:1.35}
+.excard .exdur{position:absolute;top:8px;left:8px;font-size:10.5px;background:rgba(0,0,0,.45);
+border-radius:999px;padding:2px 7px}
+.exvideo{width:100%;aspect-ratio:3/4;border-radius:14px;background:#000;display:block;object-fit:cover}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <a class="back" href="./" aria-label="رجوع للتطبيق">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>
+  </a>
+  <div>
+    <div class="brandname">مركز فارما</div>
+    <div class="brandsub">برنامج «رحلتك»</div>
+  </div>
+</header>
+
+<main>
+
+  <section class="hero">
+    <img class="hero-photo" src="img/p_hero.webp" alt="سفرة أكل بيت مصري: فول وطعمية وعيش وجبنة" width="900" height="560" fetchpriority="high" decoding="async">
+    <div class="hero-in">
+      <span class="badge">برنامج متابعة</span>
+      <h1>«رحلتك»</h1>
+      <p>4 أسابيع متابعة على أكل البيت المصري، وبعدهم مرحلة تثبيت عشان الوزن ميرجعش.</p>
+      <div class="herofacts">
+        <div><b>4</b><span>أسابيع متابعة</span></div>
+        <div><b>شهرين</b><span>رسائل كل أسبوعين</span></div>
+        <div><b>50</b><span>حالة مجانًا</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="free">
+    <span class="tag">أول 50 حالة</span>
+    <h2>الـ50 الأول مجانًا بالكامل</h2>
+    <p>أول 50 واحد يسجلوا بياخدوا البرنامج كامل ببلاش، وهتابعك أسبوع بأسبوع على واتساب — الوزن، الالتزام، والتمرين.</p>
+    <a class="cta" href="https://docs.google.com/forms/d/e/1FAIpQLScClF4EVMeXKmk73O3_eTMi-9KQrgr-CYWOVlS_yzTsIyGVzg/viewform?usp=pp_url&entry.2095002160=%D8%B5%D9%81%D8%AD%D8%A9%20%D9%85%D8%B1%D9%83%D8%B2%20%D9%81%D8%A7%D8%B1%D9%85%D8%A7" style="margin-top:12px">سجّل في المجاني</a>
+    <p class="cta-sub">فورم دقيقتين، وبياناتك سرية ومحدش بيشوفها غير فريق المركز.</p>
+  </section>
+
+  <section class="panel">
+    <h2>البرنامج فيه إيه</h2>
+    <div class="list">
+      <div class="item">
+        <span class="ico"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></span>
+        <div><b>خطة على مقاسك</b><span>على وزنك وطولك وسنك، وعلى أكل البيت اللي بتاكله فعلاً — مش نظام مستورد.</span></div>
+      </div>
+      <div class="item">
+        <span class="ico"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 7v5l3 2"/><circle cx="12" cy="12" r="9"/></svg></span>
+        <div><b>4 أسابيع متابعة أسبوعية</b><span>كل أسبوع تبعت أرقامك، والخطة تتظبط على اللي حصل — مش ورقة بتاخدها وتمشي.</span></div>
+      </div>
+      <div class="item">
+        <span class="ico"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-8 8H7l-4 3v-4.5A8 8 0 1 1 21 12z"/></svg></span>
+        <div><b>رسائل بعد البرنامج</b><span>شهرين بعد الـ4 أسابيع، رسالة كل أسبوعين للمتابعة والرد على أسئلتك.</span></div>
+      </div>
+      <div class="item">
+        <span class="ico"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 4v5c0 4.5-3 7.6-7 9-4-1.4-7-4.5-7-9V7z"/><path d="M9 12l2 2 4-4"/></svg></span>
+        <div><b>خطة تثبيت</b><span>مرحلة بعد الـ4 أسابيع هدفها إن الوزن اللي نزل ميرجعش تاني — دي أهم مرحلة وأكترها إهمال.</span></div>
+      </div>
+      <div class="item">
+        <span class="ico"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M8 12h8M12 8v8"/></svg></span>
+        <div><b>من غير مكملات ولا أكل مستورد</b><span>أكل البيت المصري اللي في التطبيق: فول، طعمية، كشري، ملوخية، فراخ، سمك — بحساب.</span></div>
+      </div>
+      <div class="item">
+        <span class="ico"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2.5" width="12" height="19" rx="3"/><path d="M11 18.5h2"/></svg></span>
+        <div><b>أونلاين بالكامل</b><span>على واتساب أو ماسنجر — من غير ما تتحرك من البيت ومن غير مواعيد.</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel">
+    <img class="sect" src="img/p_cook.webp" alt="طبخ خضار في طاسة" width="900" height="560" loading="lazy" decoding="async">
+    <h2>بيمشي إزاي</h2>
+    <div class="steps">
+      <div class="step">
+        <span class="num">1</span>
+        <div><b>استمارة صغيرة</b><span>وزنك، طولك، سنك، جنسك، وكام كيلو عايز تنزل.</span></div>
+      </div>
+      <div class="step">
+        <span class="num">2</span>
+        <div><b>خطتك توصلك خلال 48 ساعة</b><span>مكتوبة على أكل البيت، بكميات وأطباق مش أرقام صعبة.</span></div>
+      </div>
+      <div class="step">
+        <span class="num">3</span>
+        <div><b>4 أسابيع متابعة</b><span>كل أسبوع تبعت أرقامك، ونشوف إيه اللي محتاج يتغير في الخطة.</span></div>
+      </div>
+      <div class="step">
+        <span class="num">4</span>
+        <div><b>مرحلة التثبيت</b><span>خطة تثبيت + رسالة كل أسبوعين لمدة شهرين بعد ما البرنامج يخلص.</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel">
+    <h2>المجاني والمتابعة — الفرق</h2>
+    <table class="cmp">
+      <tr>
+        <th></th>
+        <th>أول 50 (مجانًا)</th>
+        <th>المتابعة</th>
+      </tr>
+      <tr>
+        <td>ملف الكورس كامل</td>
+        <td class="yes">أيوه</td>
+        <td class="yes">أيوه</td>
+      </tr>
+      <tr>
+        <td>خطة شخصية على أرقامك</td>
+        <td class="no">لأ</td>
+        <td class="yes">أيوه</td>
+      </tr>
+      <tr>
+        <td>متابعة أسبوعية 4 أسابيع</td>
+        <td class="no">لأ</td>
+        <td class="yes">أيوه</td>
+      </tr>
+      <tr>
+        <td>رسائل شهرين بعد البرنامج</td>
+        <td class="no">لأ</td>
+        <td class="yes">أيوه</td>
+      </tr>
+      <tr>
+        <td>خطة تثبيت</td>
+        <td class="no">لأ</td>
+        <td class="yes">أيوه</td>
+      </tr>
+    </table>
+  </section>
+
+  <section class="safety">
+    <h2>قبل ما تسجل — اقرأ ده</h2>
+    <p>البرنامج ده متابعة تغذية على أكل البيت، ومش بديل عن دكتور ولا عن تحاليل ولا عن دواء.</p>
+    <ul>
+      <li>لو عندك سكري أو ضغط أو أي حالة مزمنة، أو بتاخد أدوية بانتظام — البرنامج مش مناسب ليك، والمتابعة لازم تكون مع دكتور.</li>
+      <li>لو حامل أو بترضع — نفس الكلام، مع دكتور.</li>
+      <li>لو سنك أقل من 18 سنة — البرنامج للبالغين.</li>
+      <li>مفيش وعد بنتيجة مضمونة: النتايج بتختلف من شخص للتاني وحسب الالتزام والحالة الصحية.</li>
+    </ul>
+  </section>
+
+  <section class="panel">
+    <h2>أسئلة بتتكرر</h2>
+    <details>
+      <summary>إزاي أسجل؟</summary>
+      <p>دوس زرار «سجّل في المجاني» اللي تحت في الصفحة، وهيفتحلك الاستمارة على طول. ولو الزرار مش ظاهر عندك، ابعت رسالة لصفحة «مركز فارما» على فيسبوك واكتب فيها كلمة «كورس»، وهيوصلك لينك الاستمارة. التسجيل نفسه مجاني.</p>
+    </details>
+    <details>
+      <summary>البرنامج أونلاين ولا حضوري؟</summary>
+      <p>أونلاين بالكامل على واتساب أو ماسنجر — من غير مواعيد ومن غير تنقل.</p>
+    </details>
+    <details>
+      <summary>كام أسبوع؟</summary>
+      <p>4 أسابيع متابعة، وبعدهم مرحلة تثبيت مع رسائل كل أسبوعين لمدة شهرين.</p>
+    </details>
+    <details>
+      <summary>فيه أكل مستورد أو مكملات؟</summary>
+      <p>لأ. الخطة على أكل البيت المصري، ومفيش مكملات ولا منتجات تتباع لك جوه البرنامج.</p>
+    </details>
+    <details>
+      <summary>عندي سكري أو ضغط — أنفع؟</summary>
+      <p>لأ. الحالات دي لازم تتابع مع دكتور، ومينفعش البرنامج ياخد مكان المتابعة الطبية.</p>
+    </details>
+    <details>
+      <summary>ينفع أسجل وأنا مش من مصر؟</summary>
+      <p>البرنامج مبني على أكل البيت المصري، فهو مناسب أكتر للناس اللي بتاكل أكل مصري في البيت.</p>
+    </details>
+  </section>
+
+
+  <section class="panel" id="exercises">
+    <h2>مكتبة التمارين — ٣١ تمرين بالبيت</h2>
+    <p class="lead">من غير أجهزة ولا جيم. دوس على أي تمرين يتشغل.</p>
+    <div class="exgrid">
+      <button class="excard" data-src="clips/01_plank.mp4" aria-label="بلانك"><span class="explay">▶</span><span class="exname">بلانك</span></button>
+      <button class="excard" data-src="clips/02_crunch.mp4" aria-label="كرانش للبطن"><span class="explay">▶</span><span class="exname">كرانش للبطن</span></button>
+      <button class="excard" data-src="clips/03_leg_raise.mp4" aria-label="رفع الرجلين"><span class="explay">▶</span><span class="exname">رفع الرجلين</span></button>
+      <button class="excard" data-src="clips/04_bicycle_crunch.mp4" aria-label="بطن بالدراجة"><span class="explay">▶</span><span class="exname">بطن بالدراجة</span></button>
+      <button class="excard" data-src="clips/05_mountain_climber.mp4" aria-label="ماونتن كلايمبر"><span class="explay">▶</span><span class="exname">ماونتن كلايمبر</span></button>
+      <button class="excard" data-src="clips/06_dead_bug.mp4" aria-label="ديد باج"><span class="explay">▶</span><span class="exname">ديد باج</span></button>
+      <button class="excard" data-src="clips/07_squat.mp4" aria-label="سكوات"><span class="explay">▶</span><span class="exname">سكوات</span></button>
+      <button class="excard" data-src="clips/08_glute_bridge.mp4" aria-label="جسر المؤخرة"><span class="explay">▶</span><span class="exname">جسر المؤخرة</span></button>
+      <button class="excard" data-src="clips/09_lunge.mp4" aria-label="لانجز"><span class="explay">▶</span><span class="exname">لانجز</span></button>
+      <button class="excard" data-src="clips/10_step_up.mp4" aria-label="طلوع على درجة"><span class="explay">▶</span><span class="exname">طلوع على درجة</span></button>
+      <button class="excard" data-src="clips/11_kickback.mp4" aria-label="كيك باك"><span class="explay">▶</span><span class="exname">كيك باك</span></button>
+      <button class="excard" data-src="clips/12_hip_thrust.mp4" aria-label="دفع الحوض"><span class="explay">▶</span><span class="exname">دفع الحوض</span></button>
+      <button class="excard" data-src="clips/13_jumping_jack.mp4" aria-label="جامبينج جاك"><span class="explay">▶</span><span class="exname">جامبينج جاك</span></button>
+      <button class="excard" data-src="clips/14_walking.mp4" aria-label="مشي في المكان"><span class="explay">▶</span><span class="exname">مشي في المكان</span></button>
+      <button class="excard" data-src="clips/15_russian_twist.mp4" aria-label="تويست روسي"><span class="explay">▶</span><span class="exname">تويست روسي</span></button>
+      <button class="excard" data-src="clips/16_side_leg_raise.mp4" aria-label="رفع الرجل على الجنب"><span class="explay">▶</span><span class="exname">رفع الرجل على الجنب</span></button>
+      <button class="excard" data-src="clips/17_side_plank.mp4" aria-label="بلانك جانبي"><span class="explay">▶</span><span class="exname">بلانك جانبي</span></button>
+      <button class="excard" data-src="clips/18_reverse_lunge.mp4" aria-label="لانجز للخلف"><span class="explay">▶</span><span class="exname">لانجز للخلف</span></button>
+      <button class="excard" data-src="clips/19_triceps_dip.mp4" aria-label="ديب للترايسبس"><span class="explay">▶</span><span class="exname">ديب للترايسبس</span></button>
+      <button class="excard" data-src="clips/20_incline_push_up.mp4" aria-label="بوش أب مايل"><span class="explay">▶</span><span class="exname">بوش أب مايل</span></button>
+      <button class="excard" data-src="clips/21_superman.mp4" aria-label="سوبرمان"><span class="explay">▶</span><span class="exname">سوبرمان</span></button>
+      <button class="excard" data-src="clips/22_sumo_squat.mp4" aria-label="سكوات سومو"><span class="explay">▶</span><span class="exname">سكوات سومو</span></button>
+      <button class="excard" data-src="clips/23_seated_leg_extension.mp4" aria-label="فرد الرجل قاعد"><span class="explay">▶</span><span class="exname">فرد الرجل قاعد</span></button>
+      <button class="excard" data-src="clips/24_bird_dog.mp4" aria-label="بيرد دوج"><span class="explay">▶</span><span class="exname">بيرد دوج</span></button>
+      <button class="excard" data-src="clips/25_calf_raise.mp4" aria-label="رفع السمانة"><span class="explay">▶</span><span class="exname">رفع السمانة</span></button>
+      <button class="excard" data-src="clips/26_knee_push_up.mp4" aria-label="بوش أب على الركب"><span class="explay">▶</span><span class="exname">بوش أب على الركب</span></button>
+      <button class="excard" data-src="clips/27_standing_march.mp4" aria-label="مشي واقف"><span class="explay">▶</span><span class="exname">مشي واقف</span></button>
+      <button class="excard" data-src="clips/28_wall_push_up.mp4" aria-label="بوش أب على الحيطة"><span class="explay">▶</span><span class="exname">بوش أب على الحيطة</span></button>
+      <button class="excard" data-src="clips/29_donkey_kick.mp4" aria-label="دونكي كيك"><span class="explay">▶</span><span class="exname">دونكي كيك</span></button>
+      <button class="excard" data-src="clips/30_split_squat.mp4" aria-label="سكوات مشقوق"><span class="explay">▶</span><span class="exname">سكوات مشقوق</span></button>
+      <button class="excard" data-src="clips/31_biceps_curl.mp4" aria-label="بايسبس بوزن الجسم"><span class="explay">▶</span><span class="exname">بايسبس بوزن الجسم</span></button>
+    </div>
+    <p class="note" style="margin-top:12px">التمارين دي عامة للبالغين الأصحاء. لو عندك مشكلة في القلب أو الضغط أو المفاصل، أو حامل أو مرضعة، أو عندك إصابة قديمة — اسأل دكتورك الأول. لو حسّيت بألم، وقف.</p>
+  </section>
+
+  <section class="panel">
+    <h2>تحب تسجل؟</h2>
+    <p class="lead">ابعتلنا رسالة على صفحة مركز فارما واكتب كلمة «كورس» — وهيوصلك لينك الاستمارة على طول.</p>
+    <a class="cta" href="https://www.facebook.com/profile.php?id=100063496466899">افتح صفحة مركز فارما وابعت «كورس»</a>
+    <p class="cta-sub">الرسالة بتوصل للصفحة نفسها، والرد عليك بيبقى في الخاص.</p>
+  </section>
+
+  <section class="price">
+    <h2>السعر بعد الـ50 الأول</h2>
+    <div class="amount">500 <small>جنيه</small></div>
+    <p>للبرنامج كامل: خطة شخصية + 4 أسابيع متابعة + شهرين رسائل + خطة تثبيت.<br>الدفع اتصالات كاش، وتفاصيل الدفع بتتبعت في الخاص.</p>
+  </section>
+
+  <p class="footnote">مفيش إعلانات ولا تتبع إعلاني. بنعدّ عدد الزيارات بس، من غير أسماء ولا كوكيز. البرنامج متابعة تغذية، مش تشخيص ولا علاج. · <a href="credits.html" style="color:var(--brand);font-weight:600">مصادر الصور</a></p>
+
+</main>
+
+<div class="bottombar">
+  <a class="cta" href="https://docs.google.com/forms/d/e/1FAIpQLScClF4EVMeXKmk73O3_eTMi-9KQrgr-CYWOVlS_yzTsIyGVzg/viewform?usp=pp_url&entry.2095002160=%D8%B5%D9%81%D8%AD%D8%A9%20%D9%85%D8%B1%D9%83%D8%B2%20%D9%81%D8%A7%D8%B1%D9%85%D8%A7">سجّل في المجاني</a>
+</div>
+
+<script>
+(function(){
+  const reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const els = document.querySelectorAll(".hero, .free, .panel, .safety, .price, details");
+  if(reduce || !("IntersectionObserver" in window)){ return; }
+  const io = new IntersectionObserver(entries=>{
+    entries.forEach(en=>{ if(en.isIntersecting){ en.target.classList.add("in"); io.unobserve(en.target); } });
+  }, {rootMargin:"0px 0px -6% 0px", threshold:.06});
+  els.forEach(el=>{ el.classList.add("reveal"); io.observe(el); });
+})();
+</script>
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token":"f14b033c2bf9474e813018ea7bc4750a"}'></script>
+
+<script>
+document.addEventListener('click', function(e){
+  var card = e.target.closest('.excard');
+  if(!card) return;
+  var src = card.getAttribute('data-src');
+  if(!src) return;
+  var v = document.createElement('video');
+  v.className = 'exvideo';
+  v.setAttribute('controls','');
+  v.setAttribute('playsinline','');
+  v.setAttribute('autoplay','');
+  v.setAttribute('preload','auto');
+  v.setAttribute('loop','');
+  v.muted = true;
+  v.src = src;
+  card.replaceWith(v);
+  v.play().catch(function(){});
+});
+</script>
+
+</body>
+</html>
