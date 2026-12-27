@@ -858,6 +858,7 @@ function go(name){
   });
   const fab = document.getElementById("fabChat");
   if(fab) fab.classList.toggle("hide", name==="chat");
+  if(name==="signup"){ const ib=document.getElementById("installBar"); if(ib) ib.hidden = true; document.body.classList.remove("hasbar"); }
   if(name==="chat" && window.chatStart) window.chatStart();
   window.scrollTo({top:0,behavior:"instant"});
   if(location.hash !== "#"+name) history.replaceState(null,"","#"+name);
@@ -2134,6 +2135,8 @@ document.getElementById("saveCard").addEventListener("click",downloadCard);
   const isStandalone = () => window.matchMedia("(display-mode: standalone)").matches || navigator.standalone;
   function showBar(hint){
     if(!bar || isStandalone()) return;
+    const su = document.getElementById("s-signup");
+    if(su && su.classList.contains("active")) return;
     try { if(localStorage.getItem(IKEY)) return; } catch(e){}
     if(hint) $("installHint").textContent = hint;
     bar.hidden = false;
