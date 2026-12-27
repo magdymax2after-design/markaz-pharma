@@ -124,6 +124,10 @@ input[type=number],input[type=text],select{
   font-size:17px;font-family:inherit;color:var(--ink);
 }
 input:focus,select:focus{outline:none;border-color:var(--brand-l);background:#fff}
+textarea{width:100%;padding:13px 14px;border-radius:14px;border:1.5px solid #DCE5DE;background:#FBFDFB;font-size:16px;font-family:inherit;color:var(--ink);line-height:1.6;resize:vertical;min-height:64px}
+textarea:focus{outline:none;border-color:var(--brand-l);background:#fff}
+.su-done .result{background:#EEF7F0;border-color:#CFE6D6}
+.su-done .big{font-size:20px;font-weight:800;color:var(--brand);margin-bottom:6px}
 .btn{
   display:block;width:100%;padding:15px;border-radius:15px;border:0;
   background:linear-gradient(135deg,var(--brand),var(--brand-l));color:#fff;font-size:16.5px;font-weight:700;
@@ -351,7 +355,7 @@ canvas#reportCanvas.show{display:block}
   <!-- ===== HOME ===== -->
   <section class="screen active" id="s-home">
     <h1 class="h-title">أدواتك في مكان واحد</h1>
-    <p class="lead">خمس أدوات مجانية، تفتح من اللينك وتشتغل على أي موبايل. من غير تسجيل ومن غير أي بيانات بتتبعت.</p>
+    <p class="lead">خمس أدوات مجانية، تفتح من اللينك وتشتغل على أي موبايل. من غير تسجيل، والأرقام اللي بتكتبها في الأدوات بتفضل على موبايلك.</p>
     <div class="askcard">
       <div class="glow"></div>
       <div class="row">
@@ -369,6 +373,7 @@ canvas#reportCanvas.show{display:block}
       <span class="cc-sub">خطة على وزنك وطولك، متابعة أسبوعية، وبعدها مرحلة تثبيت. أول ٥٠ حالة مجانًا.</span>
       <span class="cc-go">اعرف البرنامج</span>
     </a>
+    <button class="btn" type="button" data-go="signup" style="margin-bottom:12px">سجّل في «رحلتك» مجانًا — دقيقة واحدة</button>
     <div class="grid">
       <button class="tile" data-go="dishes">
         <span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4.5"/></svg></span>
@@ -402,7 +407,7 @@ canvas#reportCanvas.show{display:block}
       <p class="note">الأرقام هنا <b>تقديرية</b> وبتساعدك تعرف حجم طبقك، مش حساب دقيق. الحاسبة والكارت للبالغين الأصحاء — لو عندك حالة مزمنة، أو بتاخد أدوية بانتظام، أو حامل/مرضع، أو سنك أقل من ٢٠ سنة، التقييم لازم يكون مع دكتور.</p>
     </div>
 
-    <p class="footnote">مفيش أي تتبع ولا تحليلات ولا إعلانات. الأرقام اللي بتكتبها بتفضل على موبايلك وبتتمسح أول ما تقفل الصفحة. · <a href="credits.html" style="color:var(--brand);font-weight:600">مصادر الصور</a></p>
+    <p class="footnote">مفيش أي تتبع ولا تحليلات ولا إعلانات. الأرقام اللي بتكتبها في الأدوات بتفضل على موبايلك. الحاجة الوحيدة اللي بتوصلنا هي بيانات تسجيل «رحلتك» — وعشان كده بنطلبها منك صريح وقت التسجيل بس. · <a href="credits.html" style="color:var(--brand);font-weight:600">مصادر الصور</a></p>
   </section>
 
   <!-- ===== DISHES ===== -->
@@ -590,6 +595,54 @@ canvas#reportCanvas.show{display:block}
         <button class="btn ghost small" id="saveCard" style="margin-top:8px">حفظ في الجهاز</button>
       </div>
       <p class="note" style="margin-top:10px">الترتيب في التحدي بأيام الالتزام — مش بالوزن. الكارت لحاجة تفتكرها، مش للمقارنة بحد.</p>
+    </div>
+  </section>
+
+  <!-- ===== SIGNUP (تسجيل «رحلتك» جوه التطبيق) ===== -->
+  <section class="screen" id="s-signup">
+    <h1 class="h-title">سجّل في «رحلتك»</h1>
+    <p class="lead">أول ٥٠ حالة مجانًا: ٤ أسابيع متابعة على أكل البيت المصري، خطة على وزنك وطولك، ومتابعة أسبوعية على واتساب.</p>
+    <div class="panel">
+      <form id="suForm" novalidate>
+        <div class="field">
+          <label for="suName">الاسم</label>
+          <span class="input-wrap"><input id="suName" type="text" autocomplete="name" placeholder="اسمك"></span>
+        </div>
+        <div class="field">
+          <label for="suPhone">رقم الواتساب</label>
+          <span class="input-wrap"><input id="suPhone" type="tel" inputmode="tel" autocomplete="tel" placeholder="01xxxxxxxxx"></span>
+        </div>
+        <div class="row2">
+          <div class="field">
+            <label for="suWeight">الوزن الحالي</label>
+            <span class="input-wrap"><input id="suWeight" type="number" inputmode="decimal" min="30" max="300" step="0.1" placeholder="مثال: 85"><span class="unit">كجم</span></span>
+          </div>
+          <div class="field">
+            <label for="suHeight">الطول</label>
+            <span class="input-wrap"><input id="suHeight" type="number" inputmode="decimal" min="100" max="230" step="0.1" placeholder="مثال: 170"><span class="unit">سم</span></span>
+          </div>
+        </div>
+        <div class="field">
+          <label for="suHealth">عندك سكر أو ضغط أو بتاخد دوا بانتظام؟ <span class="hint">(اختياري)</span></label>
+          <textarea id="suHealth" rows="2" placeholder="اكتب أي حاجة مهمة، أو سيبها فاضية"></textarea>
+        </div>
+        <p class="note">إجاباتك سرية ومش هيشوفها غير فريق المركز، وبنراجع كل تسجيل بنفسنا قبل أي خطة. لو عندك سكر أو ضغط أو بتاخد دوا بانتظام، بنحوّلك لدكتور بدل البرنامج.</p>
+        <p class="error" id="suError" role="alert" hidden></p>
+        <button class="btn" id="suSend" type="submit" style="margin-top:12px">ابعت التسجيل</button>
+        <p class="note" style="margin-top:10px;text-align:center">التسجيل مجاني — مفيش أي دفع دلوقتي.</p>
+      </form>
+      <div id="suDone" class="su-done" hidden>
+        <div class="result">
+          <div class="big">وصلنا تسجيلك ✅</div>
+          <p class="note">هنراجع بياناتك ونبعتلك خطواتك على واتساب على الرقم اللي كتبته، غالبًا في نفس اليوم.</p>
+        </div>
+        <a class="btn ghost" href="rehla.html" style="margin-top:12px;text-align:center">اعرف البرنامج بالتفصيل</a>
+        <button class="btn" type="button" data-go="plan" style="margin-top:10px">ارجع للتطبيق</button>
+      </div>
+    </div>
+    <div class="panel">
+      <h3>قبل ما تسجل</h3>
+      <p class="note">البرنامج متابعة تغذية للبالغين الأصحاء، مش تشخيص ولا علاج. لو عندك سكر أو ضغط أو أي حالة مزمنة، أو بتاخد أدوية بانتظام، أو حامل/مرضع — المتابعة لازم تكون مع دكتور. ومفيش وعد بنتيجة مضمونة.</p>
     </div>
   </section>
 
@@ -795,7 +848,7 @@ const MOVES = [
 ];
 
 /* ================= التوجيه ================= */
-const screens = ["plan","week","home","dishes","bmi","card","move","chat"];
+const screens = ["plan","week","home","dishes","bmi","card","move","chat","signup"];
 function go(name){
   screens.forEach(s=>{
     document.getElementById("s-"+s).classList.toggle("active", s===name);
@@ -1602,7 +1655,7 @@ document.getElementById("saveCard").addEventListener("click",downloadCard);
   {q:'الكورس بتاعكم إيه؟', a:'كورس «رحلتك» برنامج متابعة ٤ أسابيع على أكل البيت المصري، وبعده مرحلة تثبيت. التسجيل مجاني، والدفع بيكون في مرحلة المتابعة.', k:'كورس رحلتك برنامج'},
   {q:'الكورس بكام؟', a:'التسجيل مجاني. أول ٥٠ مكان مجاني بالكامل، وبعد ما الـ٥٠ يخلص السعر ٥٠٠ جنيه، والدفع في مرحلة المتابعة.', k:'بكام سعر تكلفه فلوس كورس'},
   {q:'فيه أماكن مجانية في الكورس؟', a:'أيوه، أول ٥٠ مكان مجاني. بعد الـ٥٠ السعر ٥٠٠ جنيه.', k:'مجانا اماكن متاح'},
-  {q:'أسجل في الكورس إزاي؟', a:'ابعت رسالة لصفحة مركز فارما على فيسبوك واكتب فيها كلمة «كورس»، وهيوصلك استمارة صغيرة: وزنك وطولك وسنك وجنسك وكام كيلو عايز تنزل. التسجيل مجاني.', k:'اسجل اشترك تسجيل انضم'},
+  {q:'أسجل في الكورس إزاي؟', a:'التسجيل بقى جوه التطبيق: من زرار «سجّل في «رحلتك» مجانًا» في الرئيسية، أو من صفحة «رحلتك». بتكتب اسمك ورقم واتسابك ووزنك وطولك في دقيقة، والتسجيل مجاني.', k:'اسجل اشترك تسجيل انضم'},
   {q:'الكورس كام أسبوع؟', a:'٤ أسابيع متابعة على أكل البيت، وبعدهم مرحلة تثبيت عشان الوزن ميرجعش.', k:'كام اسبوع مده الكورس'},
   {q:'الكورس فيه خطة أكل؟', a:'أيوه، خطة على أكل البيت المصري اللي في التطبيق، من غير أكل مستورد ولا مكملات.', k:'خطه اكل نظام كورس'},
   {q:'الكورس أونلاين ولا حضوري؟', a:'أونلاين على واتساب أو ماسنجر — من غير ما تتحرك من البيت.', k:'اونلاين حضوري كورس'},
@@ -1610,7 +1663,7 @@ document.getElementById("saveCard").addEventListener("click",downloadCard);
   {q:'عندي سكري أو ضغط، أنفع للكورس؟', a:'الكورس مش مناسب لحالة زي دي — لازم تتابع مع دكتور. نفس الكلام لو حامل أو بترضع أو بتاخد أدوية بانتظام.', k:'سكري ضغط كورس مرض'},
   {q:'لينك التطبيق إيه؟', a:'لينك التطبيق: ' + APPURL + ' — بيفتح من أي موبايل ومن غير تسجيل.', k:'لينك رابط التطبيق'},
   {q:'فيه جروب للصفحة؟', a:'أيوه، جروب مركز فارما على فيسبوك: ' + GROUPURL, k:'جروب مجموعه فيسبوك'},
-  {q:'أتواصل معاكم إزاي؟', a:'من صفحة مركز فارما على فيسبوك — ابعت رسالة. ولو عايز تسجل في الكورس اكتب كلمة «كورس» في الرسالة.', k:'تواصل رساله صفحه كلمنا'},
+  {q:'أتواصل معاكم إزاي؟', a:'من صفحة مركز فارما على فيسبوك — ابعت رسالة. وتسجيل الكورس بقى جوه التطبيق من زرار «سجّل في «رحلتك» مجانًا».', k:'تواصل رساله صفحه كلمنا'},
   {q:'التطبيق ببلاش؟', a:'أيوه، التطبيق كله مجاني ومن غير تسجيل ولا إعلانات.', k:'ببلاش مجاني سعر فلوس'},
   {q:'التطبيق فيه إيه؟', a:'٥ أدوات في مكان واحد: سعرات ١٢ طبق مصري، حاسبة مؤشر كتلة الجسم مع تقرير جسمك، كارت أسبوعك، مكتبة ١٤ تمرين، والبوت ده.', k:'التطبيق فيه ادوات'},
   {q:'أحفظ التطبيق على الموبايل إزاي؟', a:'افتح اللينك في كروم أو سفاري، وبعدين من قايمة المتصفح اختار «إضافة إلى الشاشة الرئيسية» — هيبقى زي أي تطبيق على موبايلك.', k:'حفظ اضافه شاشه رئيسيه تثبيت'},
@@ -2207,6 +2260,63 @@ if("serviceWorker" in navigator){
       celebrate();
     });
   }
+})();
+
+/* ================= تسجيل «رحلتك» جوه التطبيق ================= */
+(() => {
+  const FPOST = "https://docs.google.com/forms/d/e/1FAIpQLScJJ5wuOJoDhKmBsvPJHuqXNPXlfgIafmTERulrhdQa-_vIIw/formResponse";
+  const E = {name:"entry.1747541258", phone:"entry.140478632", weight:"entry.1961756127", height:"entry.681167067", health:"entry.967111603"};
+  const form = document.getElementById("suForm");
+  if(!form) return;
+  const err = document.getElementById("suError");
+  const done = document.getElementById("suDone");
+  const btn = document.getElementById("suSend");
+  const val = id => (document.getElementById(id).value || "").trim();
+  const showErr = m => { err.textContent = m; err.hidden = false; err.scrollIntoView({block:"center", behavior:"smooth"}); };
+
+  function normPhone(p){
+    p = p.replace(/[^\d+]/g, "");
+    if(p.indexOf("+20") === 0) p = "0" + p.slice(3);
+    else if(p.indexOf("0020") === 0) p = "0" + p.slice(4);
+    else if(p.indexOf("20") === 0 && p.length === 12) p = "0" + p.slice(2);
+    return p;
+  }
+
+  form.addEventListener("submit", e => {
+    e.preventDefault();
+    err.hidden = true;
+    const name = val("suName"), phone = normPhone(val("suPhone"));
+    const weight = parseFloat(val("suWeight")), height = parseFloat(val("suHeight"));
+    const health = val("suHealth");
+    if(name.length < 2) return showErr("اكتب اسمك.");
+    if(!/^01[0125]\d{8}$/.test(phone)) return showErr("رقم الواتساب لازم يكون ١١ رقم ويبدأ بـ 010 أو 011 أو 012 أو 015.");
+    if(!(weight >= 30 && weight <= 300)) return showErr("راجع الوزن — بالكيلو.");
+    if(!(height >= 100 && height <= 230)) return showErr("راجع الطول — بالسنتيمتر.");
+
+    const body = new URLSearchParams();
+    body.append(E.name, name);
+    body.append(E.phone, phone);
+    body.append(E.weight, String(weight));
+    body.append(E.height, String(height));
+    if(health) body.append(E.health, health);
+    body.append("fvv", "1");
+    body.append("pageHistory", "0");
+
+    btn.disabled = true;
+    btn.textContent = "بنبعت…";
+    fetch(FPOST, { method: "POST", mode: "no-cors", body })
+      .then(() => {
+        try { localStorage.setItem("mp_signup_v1", JSON.stringify({ t: Date.now(), name })); } catch(_) {}
+        form.hidden = true;
+        done.hidden = false;
+        window.scrollTo({ top: 0, behavior: "instant" });
+      })
+      .catch(() => {
+        btn.disabled = false;
+        btn.textContent = "ابعت التسجيل";
+        showErr("النت فصل. جرّب تاني، ولو مش راضي يبعت ابعت لنا رسالة على صفحة مركز فارما واكتب «كورس».");
+      });
+  });
 })();
 </script>
 </body>
