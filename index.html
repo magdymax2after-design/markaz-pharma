@@ -857,7 +857,7 @@ function go(name){
     b.classList.toggle("on", b.dataset.go===name);
   });
   const fab = document.getElementById("fabChat");
-  if(fab) fab.classList.toggle("hide", name==="chat");
+  if(fab) fab.classList.toggle("hide", name==="chat" || name==="signup");
   if(name==="signup"){ const ib=document.getElementById("installBar"); if(ib) ib.hidden = true; document.body.classList.remove("hasbar"); }
   if(name==="chat" && window.chatStart) window.chatStart();
   window.scrollTo({top:0,behavior:"instant"});
@@ -868,6 +868,11 @@ document.querySelectorAll("[data-go]").forEach(el=>{
 });
 const start = (location.hash||"").replace("#","");
 go(screens.includes(start)?start:"plan");
+/* روابط المشاركة زي #signup بتشتغل كمان لو التطبيق مفتوح بالفعل */
+window.addEventListener("hashchange", ()=>{
+  const h = (location.hash||"").replace("#","");
+  if(screens.includes(h)) go(h);
+});
 
 /* ================= الأطباق ================= */
 const dishList = document.getElementById("dishList");
