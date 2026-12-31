@@ -2298,7 +2298,8 @@ if("serviceWorker" in navigator){
     const weight = parseFloat(val("suWeight")), height = parseFloat(val("suHeight"));
     const health = val("suHealth");
     if(name.length < 2) return showErr("اكتب اسمك.");
-    if(!/^01[0125]\d{8}$/.test(phone)) return showErr("رقم الواتساب لازم يكون ١١ رقم ويبدأ بـ 010 أو 011 أو 012 أو 015.");
+    const okPhone = /^\+\d{9,15}$/.test(phone) || /^01[0125]\d{8}$/.test(phone);
+    if(!okPhone) return showErr("اكتب رقمك بكود الدولة — مثال: +966501234567، أو رقم مصري 01xxxxxxxxx.");
     if(!(weight >= 30 && weight <= 300)) return showErr("راجع الوزن — بالكيلو.");
     if(!(height >= 100 && height <= 230)) return showErr("راجع الطول — بالسنتيمتر.");
 
